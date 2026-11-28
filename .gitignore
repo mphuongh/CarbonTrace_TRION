@@ -23,3 +23,7 @@ data/raw/
 .build/
 dist/
 *.egg-info/
+# Local experiment backups
+/results/evidence/
+/results/onchain_berkeley_100_backup/
+/scripts/run_local_replay_backup.py
