@@ -1,0 +1,12 @@
+key,value
+timestamp_utc,2026-11-28T15:55:07.038568+00:00
+sizes,"1,100"
+repeats,5
+python_version,3.12.16
+platform,linux
+erc721_max_workload,100
+operation_definition,issue+transfer+retire all credits
+deployment_included,false
+setup_included,false
+confidence_interval,two-sided 95% t interval across independent fresh-contract runs
+experimental_note,local EVM; new deployment per repetition; same code/workload
