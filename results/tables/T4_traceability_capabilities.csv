@@ -1,0 +1,4 @@
+design,project_linkage,holder_tracking,retirement_tracking,individual_credit_identity
+ERC1155,batch_to_project,balance_per_token_id,amount_per_token_id,no
+ERC721,token_to_project,owner_per_token,burn_plus_event,yes
+ERC20_RANGE,range_to_project,balance_per_range,amount_per_range,no
