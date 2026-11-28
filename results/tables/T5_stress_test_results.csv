@@ -1,0 +1,5 @@
+test_id,scenario,input,observed_result,exception_type,gas_used,state_unchanged,status
+ST-01,Insufficient gas,gas_limit=50000,Out of gas during SSTORE,ContractLogicError,,true,passed
+ST-02A,Batch transfer 100 IDs,batch_size=100,Transfer succeeded,,2451207,false,passed
+ST-02B,Batch transfer 101 IDs,batch_size=101,Request rejected; balances unchanged,Unclassified,,true,passed
+ST-03,Exceed block gas limit,declared=30029123; block_limit=30029122,Transaction rejected for exceeding block gas limit,VirtualMachineError,,true,passed
