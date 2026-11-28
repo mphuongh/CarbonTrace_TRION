@@ -1,0 +1,10 @@
+design,credits,operation,evidence_status,transaction_count,total_gas,gas_per_transaction,local_block_gas_limit,total_gas_over_block_limit_ratio,single_tx_assessment
+ERC1155,10000,issue,measured,1,171707,171707,30029122,0.005718,observed_receipt_gas_within_block_limit
+ERC1155,10000,transfer,measured,1,51135,51135,30029122,0.001703,observed_receipt_gas_within_block_limit
+ERC1155,10000,retire,measured,1,76345,76345,30029122,0.002542,observed_receipt_gas_within_block_limit
+ERC721,10000,issue,projected_from_N100,10000,1118500400,111850.04,30029122,37.24719,not_tested_at_N10000
+ERC721,10000,transfer,projected_from_N100,10000,292428800,29242.88,30029122,9.738173,not_tested_at_N10000
+ERC721,10000,retire,projected_from_N100,10000,608816800,60881.68,30029122,20.274212,not_tested_at_N10000
+ERC20_RANGE,10000,issue,measured,1,265081,265081,30029122,0.008827,observed_receipt_gas_within_block_limit
+ERC20_RANGE,10000,transfer,measured,1,73853,73853,30029122,0.002459,observed_receipt_gas_within_block_limit
+ERC20_RANGE,10000,retire,measured,1,120634,120634,30029122,0.004017,observed_receipt_gas_within_block_limit
