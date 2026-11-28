@@ -1,0 +1,11 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "carbontrace-trion"
+version = "0.1.0"
+description = "IS355 educational carbon-credit lifecycle prototype (not real credits)"
+requires-python = ">=3.10,<3.14"
+dependencies = ["pandas>=2.0,<3", "openpyxl>=3.1,<4", "eth-utils>=4,<7", "pytest>=8,<10"]
+[tool.setuptools.packages.find]
+where = ["src"]

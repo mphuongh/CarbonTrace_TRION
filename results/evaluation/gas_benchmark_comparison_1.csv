@@ -1,0 +1,2 @@
+batch_size,single_total_gas,batch_total_gas,gas_saved,saving_percent,single_tx_count,batch_tx_count,state_verified
+1,56283,59608,-3325,-5.91,1,1,1

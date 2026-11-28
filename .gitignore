@@ -1,0 +1,25 @@
+# Python environments
+.venv/
+.venv-ape/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Berkeley original datasets
+data/raw/
+
+# Temporary files
+*.log
+.DS_Store
+
+# Local build artifacts
+.build/
+dist/
+*.egg-info/

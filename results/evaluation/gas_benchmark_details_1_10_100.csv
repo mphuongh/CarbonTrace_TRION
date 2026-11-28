@@ -1,0 +1,7 @@
+batch_size,method,tx_count,total_gas,mean_gas_per_tx,gas_per_token,state_verified
+1,single,1,56283,56283,56283.0,1
+1,batch,1,59608,59608,59608.0,1
+10,single,10,562794,56279.4,56279.4,1
+10,batch,1,323893,323893,32389.3,1
+100,single,100,5628120,56281.2,56281.2,1
+100,batch,1,2967087,2967087,29670.87,1

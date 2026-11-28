@@ -1,0 +1,4 @@
+row_index,source_id,registry,project_id,vintage,reason_codes
+5,SYNTHETIC,ACR,DEMO-BAD-01,2023,E03
+7,SYNTHETIC,ACR,DEMO-ZERO,2024,E06
+6,SYNTHETIC,VCS,DEMO-BAD-02,2024,E02

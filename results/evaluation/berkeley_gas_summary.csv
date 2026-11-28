@@ -1,0 +1,3 @@
+kind,calls,mean_gas,median_gas,min_gas,max_gas,p95_gas
+issue,100,172080.8,172079.0,172055,172091,172091.0
+retire,96,81006.0,76717.0,76681,86317,86317.0

@@ -1,0 +1,28 @@
+{
+  "MODE": "OFFLINE SYNTHETIC SIMULATION; NOT A BLOCKCHAIN RESULT",
+  "source_report": {
+    "input_file": "D:\\Blockchain\\CarbonTrace_TRION\\data\\samples\\synthetic_registry.csv",
+    "input_sha256": "b1d7c87a20b4887dd240437adca9153adfaf246184c3b7468dfd09db633d18c4",
+    "input_rows": 6,
+    "eligible_selected": 3,
+    "rejected_rows": 3,
+    "max_projects": 100,
+    "rules": {
+      "E01": "missing source/registry/project identifier",
+      "E02": "unsupported or unverified physical unit",
+      "E03": "retired exceeds issued",
+      "E04": "missing or non-numeric quantity",
+      "E05": "negative quantity",
+      "E06": "zero issued quantity (not replayable)",
+      "E07": "duplicate canonical key",
+      "E08": "fractional or adjusted quantity without source-approved policy",
+      "E09": "missing vintage when vintage granularity is required",
+      "E10": "invalid / unsupported registry status",
+      "E11": "token ID collision between different canonical keys"
+    },
+    "mode": "aggregate-state reconstruction; NOT chronological history",
+    "source_verified": false
+  },
+  "reconciled": 3,
+  "passed": 3
+}

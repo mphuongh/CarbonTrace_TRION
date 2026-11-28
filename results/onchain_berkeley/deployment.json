@@ -1,0 +1,11 @@
+{
+  "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "chain_id": 1337,
+  "type": "local educational deployment",
+  "dataset": "berkeley",
+  "selected_rows": 100,
+  "event_reconciliation_passed": true,
+  "contract_state_passed": true,
+  "credits_issued": 51958796,
+  "credits_retired": 31450405
+}

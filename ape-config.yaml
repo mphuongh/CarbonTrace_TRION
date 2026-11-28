@@ -1,0 +1,9 @@
+name: carbontrace-trion
+plugins:
+  - name: vyper
+  - name: ethereum
+  - name: test
+vyper:
+  version: 0.4.3
+test:
+  number_of_accounts: 10

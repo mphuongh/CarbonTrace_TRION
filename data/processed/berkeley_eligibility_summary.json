@@ -1,0 +1,23 @@
+{
+  "source": "Voluntary-Registry-Offsets-Database--v2026-08.xlsx",
+  "source_sha256": "cda76b917a574713d040ea27a5098cd77f14f33bc87aa9dfafaf87a3f329cd88",
+  "source_sheet": "PROJECTS",
+  "header_row": 4,
+  "mode": "project-level aggregate reconstruction",
+  "selected_count": 100,
+  "eligible_total": 967,
+  "rejected_total": 11252,
+  "rejection_reasons": {
+    "E01": 363,
+    "E03": 19,
+    "E04_OR_E08": 29,
+    "E06": 5749,
+    "E10": 5092
+  },
+  "unit_assumption": "1 nominal credit = 1 tCO2e",
+  "status_policy": [
+    "Active: Registered",
+    "Completed"
+  ],
+  "note": "Excluded and unselected records are not replayed."
+}
