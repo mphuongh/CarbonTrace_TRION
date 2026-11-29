@@ -1,0 +1,7 @@
+finding_id,research_question,evidence,observed_result,classification,limitation
+F1,Does ERC1155 reduce lifecycle gas at larger workloads?,T4 repeated benchmark,At N100 ERC1155 used 299163 gas versus ERC721 20197460 and ERC20_RANGE 459532,supported,Experimental-style contracts with different identity models
+F2,Does ERC721 preserve individual credit identity?,T4 traceability tests,Each NFT has an individual token ID and project mapping,supported,Token identity does not prove external environmental integrity
+F3,Can PostgreSQL reproduce the verified aggregate blockchain state?,T6 PostgreSQL replay,100 projects matched and issued retired remaining totals agreed,supported,Aggregate consistency only
+F4,Do the three validation guards prevent the tested invalid operations?,T7 ablation tests,Removing each guard changed rejection into acceptance for its tested scenario,supported,Not a comprehensive security audit
+F5,Does ERC721 exceed the block gas limit for 10000 credits?,T5 feasibility evaluation,ERC721 N10000 values were projected rather than measured,inconclusive,Total gas across many transactions is not single transaction gas
+F6,Is PostgreSQL throughput higher than blockchain throughput?,T6 PostgreSQL latency evaluation,PostgreSQL latency measured without equivalent blockchain timing,inconclusive,No matched throughput experiment

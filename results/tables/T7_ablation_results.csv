@@ -1,0 +1,4 @@
+test_id,removed_control,baseline_behavior,ablation_behavior,test_status
+AB-01,replay_protection,duplicate_key_rejected,duplicate_key_accepted,passed
+AB-02,quota_validation,over_quota_rejected,over_quota_accepted,passed
+AB-03,project_batch_binding,cross_project_reuse_rejected,cross_project_reuse_accepted,passed
