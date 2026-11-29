@@ -1,0 +1,45 @@
+{
+  "experiment": "T6.2",
+  "timestamp_utc": "2026-11-29T06:15:08.056825+00:00",
+  "tests": [
+    {
+      "test": "PG-05A",
+      "status": "passed"
+    },
+    {
+      "test": "PG-01",
+      "status": "passed",
+      "exception": "UniqueViolation",
+      "state_unchanged": true,
+      "audit_unchanged": true
+    },
+    {
+      "test": "PG-02",
+      "status": "passed",
+      "exception": "CheckViolation",
+      "state_unchanged": true,
+      "audit_unchanged": true
+    },
+    {
+      "test": "PG-03",
+      "status": "passed",
+      "exception": "CheckViolation",
+      "state_unchanged": true,
+      "audit_unchanged": true
+    },
+    {
+      "test": "PG-04",
+      "status": "passed",
+      "exception": "RuntimeError",
+      "state_unchanged": true,
+      "audit_unchanged": true
+    },
+    {
+      "test": "PG-05B",
+      "status": "passed"
+    }
+  ],
+  "passed": 6,
+  "temporary_data_rolled_back": true,
+  "note": "Tests database constraints and transaction atomicity, not concurrency or role security."
+}
