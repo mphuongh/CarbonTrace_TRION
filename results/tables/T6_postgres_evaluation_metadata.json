@@ -1,0 +1,24 @@
+{
+  "experiment": "T6.3",
+  "generated_at_utc": "2026-11-29T06:24:52.540171+00:00",
+  "source_files": [
+    "results/baseline/berkeley_operations.csv",
+    "results/baseline/berkeley_reconciliation.csv",
+    "results/baseline/berkeley_summary.json"
+  ],
+  "postgres_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+  "projects": 100,
+  "issue_operations": 100,
+  "retire_operations": 96,
+  "reconciliation_passed": 100,
+  "project_runtime_s_including_setup_verification": 0.499229,
+  "methodology": "Descriptive statistics across 100 projects, not repeated independent runs.",
+  "limitations": [
+    "SQL statement timings and project transaction timings measure different scopes.",
+    "Project transaction latency includes commit and may include multiple operations.",
+    "Do not infer throughput from sequential total runtime including setup/verification.",
+    "Do not compare milliseconds to EVM gas, or claim blockchain latency was measured.",
+    "No repeat-run CI or concurrency evaluation.",
+    "Blockchain reference totals come from prior 100-project verification, not a live chain query."
+  ]
+}

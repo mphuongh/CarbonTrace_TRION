@@ -1,0 +1,5 @@
+metric,postgresql,blockchain_erc1155,matches
+projects,100,100,True
+total_issued,51958796,51958796,True
+total_retired,31450405,31450405,True
+total_remaining,20508391,20508391,True

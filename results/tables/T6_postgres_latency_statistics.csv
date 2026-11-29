@@ -1,0 +1,4 @@
+metric,count,mean_ms,median_ms,sd_ms,min_ms,p95_ms,max_ms,note
+issue_sql,100,0.57087,0.488035,0.254009,0.358631,1.050343,2.238271,SQL issue statement time; excludes other statements/commit
+retire_sql,96,0.527953,0.457008,0.208996,0.310416,0.942124,1.269246,SQL retire statement time for projects with retired > 0; excludes commit
+project_transaction,100,3.832019,3.95113,1.117415,2.183787,5.644603,7.33019,Whole project transaction including commit; NOT single operation latency
