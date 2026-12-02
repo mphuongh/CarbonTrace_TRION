@@ -1,0 +1,7 @@
+credits,reference,comparator,reference_gas,comparator_gas,gas_difference,reference_saving_percent,status
+1,ERC1155,ERC721,299151,269693,-29458,-10.92,observed_single_configuration
+1,ERC1155,ERC20_RANGE,299151,459532,160381,34.9,observed_single_configuration
+100,ERC1155,ERC721,299163,20197460,19898297,98.52,observed_single_configuration
+100,ERC1155,ERC20_RANGE,299163,459532,160369,34.9,observed_single_configuration
+10000,ERC1155,ERC721,,,,,not_measured
+10000,ERC1155,ERC20_RANGE,299187,459568,160381,34.9,observed_single_configuration

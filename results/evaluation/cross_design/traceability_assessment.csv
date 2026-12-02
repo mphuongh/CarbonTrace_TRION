@@ -1,0 +1,4 @@
+design,tracking_granularity,observed_capability,limitation,evaluation_status
+ERC721,individual token ID (one credit/NFT),"projectOf(tokenId), ownerOf(tokenId), CreditIssued/CreditRetired events",educational ERC-721-style contract; full token-level history requires complete event indexing; no full ERC-721 conformance,design inspection; no independent per-tonne traceability benchmark
+ERC1155,token ID + aggregate credit amount,"batch_project, balanceOf, TransferSingle/TransferBatch, CreditsIssued/CreditsRetired",units inside one token ID are fungible; cannot identify unique individual tonne serials,design inspection; no independent per-tonne traceability benchmark
+ERC20_RANGE,issuance range + quantity per holder,"range_start, range_length, range_balance, RangeTransfer, CreditsRetired","partial transfers preserve source range attribution, but not exact sub-serial allocation; not fully ERC-20 compliant",design inspection; no independent per-tonne traceability benchmark

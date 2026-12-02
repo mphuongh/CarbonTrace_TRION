@@ -1,0 +1,14 @@
+{
+  "dataset": "data/processed/berkeley_replay_manifest.csv",
+  "projects": 100,
+  "projects_verified": 100,
+  "audit_rows": 196,
+  "total_issued": 51958796,
+  "total_retired": 31450405,
+  "total_remaining": 20508391,
+  "mean_project_transaction_ms": 3.83201869,
+  "median_project_transaction_ms": 3.95113,
+  "postgresql_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+  "total_runtime_s_including_setup_verification": 0.499229,
+  "note": "DB project transaction timings include commit; do not compare directly with EVM gas units or infer throughput from this sequential run."
+}

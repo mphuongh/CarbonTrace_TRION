@@ -1,0 +1,16 @@
+{
+  "source": "results/evaluation/cross_design/gas_summary.csv",
+  "workloads": [
+    1,
+    100,
+    10000
+  ],
+  "designs": [
+    "ERC1155",
+    "ERC721",
+    "ERC20_RANGE"
+  ],
+  "method": "arithmetic aggregation of existing measured gas; no blockchain executions",
+  "statistical_status": "preliminary; independent repetitions not proven",
+  "not_measured_is_not_out_of_gas": true
+}
