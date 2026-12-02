@@ -1,8 +1,8 @@
 {
   "audit": "T7.1 CarbonTrace evidence manifest",
-  "created_at_utc": "2026-11-29T06:33:50.738345+00:00",
-  "git_head_at_audit": "73b2f80",
-  "evidence_files": 48,
+  "created_at_utc": "2026-12-02T06:19:00.942850+00:00",
+  "git_head_at_audit": "1339aa5",
+  "evidence_files": 53,
   "expected_files": 26,
   "missing_required_by_stage": {},
   "checksum_mismatches": [],
