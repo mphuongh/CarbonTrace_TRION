@@ -1,0 +1,44 @@
+{
+  "chain": {
+    "backend": "PyEVMBackend",
+    "block_gas_limit": 30029122,
+    "chain_id": 131277322940537,
+    "contract": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+    "deployment_block": 1,
+    "fork": "prague",
+    "genesis": "0x9c42c58aa89ea2a0d7e926f293f5e2e1a826049164d61522a9253674af4104c2",
+    "runtime_sha256": "62c0c0f1ae0abfb8a3714c4600c394e7ba4c6bddf2477e863dac3911fea41e38"
+  },
+  "data_origin": "Berkeley v2026-08 PROJECTS, verified eligible row",
+  "normalized": {
+    "canonical_key": "berkeley-v2026-08|ACR|ACR0102",
+    "excel_row": 5,
+    "issued": 7984006,
+    "project_id": "ACR0102",
+    "registry": "ACR",
+    "remaining": 7966340,
+    "retired": 17666,
+    "source_hash": "cda76b917a574713d040ea27a5098cd77f14f33bc87aa9dfafaf87a3f329cd88",
+    "source_id": "berkeley-v2026-08",
+    "status": "Completed",
+    "token_id": 70404582571688637022364475677605210439116908481733844658829936467070222413074,
+    "unit": "tCO2e",
+    "vintage": 2003
+  },
+  "raw": {
+    "canonical_key": "berkeley-v2026-08|ACR|ACR0102",
+    "excel_row": 5,
+    "issued": 7984006,
+    "project_id": "ACR0102",
+    "registry": "ACR",
+    "remaining": 7966340,
+    "retired": 17666,
+    "source_hash": "cda76b917a574713d040ea27a5098cd77f14f33bc87aa9dfafaf87a3f329cd88",
+    "source_id": "berkeley-v2026-08",
+    "status": "Completed",
+    "token_id": 70404582571688637022364475677605210439116908481733844658829936467070222413074,
+    "unit": "tCO2e",
+    "vintage": 2003
+  },
+  "token": 70404582571688637022364475677605210439116908481733844658829936467070222413074
+}

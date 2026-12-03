@@ -1,0 +1,35 @@
+{
+  "failed": 0,
+  "files": {
+    "blocks.csv": {
+      "bytes": 36735,
+      "sha256": "c0431dbcf4485de34f8b6ec6d3c6abf20ea6e6797fd4f988e1a4a119c7a011cb"
+    },
+    "cases.csv": {
+      "bytes": 648,
+      "sha256": "5a10ecd695ae7e7ebc6473f115ceb6d46cb3c1b1cf79853f96662fbf04cb4614"
+    },
+    "configuration.json": {
+      "bytes": 3428,
+      "sha256": "2c6abfc44eb5a6f3a85a3b35305c0dfe47944848f3451106608b2d3bd3199ef6"
+    },
+    "environment.json": {
+      "bytes": 477,
+      "sha256": "7bef7177dfefb9bfb5521efa20a3919c1353fc2863d742ffc539cad2866642bc"
+    },
+    "lifecycle_operations.csv": {
+      "bytes": 2202,
+      "sha256": "e267d5f268deb44389b7dc4b1dd34bca8cefb35c9622d0e65bdaa522e39ac9be"
+    },
+    "receipts.jsonl.gz": {
+      "bytes": 3418856,
+      "sha256": "19117b38283898aad82033908552ccdecbb24ba49c3bcc34bfee95c90ede361e"
+    },
+    "transactions.csv": {
+      "bytes": 5225198,
+      "sha256": "b053269545b6aca2b7e394c7aab1d153912b60255a4cba61a5b3ef41bd99d81d"
+    }
+  },
+  "finished_utc": "2026-12-02T16:29:16.104220+00:00",
+  "passed": 10
+}

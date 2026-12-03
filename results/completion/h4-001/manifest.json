@@ -1,0 +1,31 @@
+{
+  "failed": 0,
+  "files": {
+    "T5-01_calls.csv": {
+      "bytes": 59430,
+      "sha256": "2fb9a4cfe5377460e84e2e8c823c4694a46b68e60d9c6ee0f3d619325c040aa9"
+    },
+    "T5-01_fixture_states.json": {
+      "bytes": 21122,
+      "sha256": "445a28beb0156c068e279dc5296fd01644a33fe3038b80253ffa32672a1dda71"
+    },
+    "T5-01_summary.csv": {
+      "bytes": 4421,
+      "sha256": "0b72b9343004715d926008586341d52c3d1dd4f2d4be80aaf81fa7570806871b"
+    },
+    "cases.csv": {
+      "bytes": 21500,
+      "sha256": "afe3ff681e485975c37b22cbd8ff716854e9b01e77c6286f589b40bb64657c4c"
+    },
+    "configuration.json": {
+      "bytes": 2486,
+      "sha256": "0a6be7e33c4ef10c2844203ea04d3b8b2333c48867207b14de28ce65d01598c0"
+    },
+    "receipts.jsonl": {
+      "bytes": 2783527,
+      "sha256": "33dcd8e435c22be99fd410bf0111840688335c638bbbbe2dc2f8ea2c591935f8"
+    }
+  },
+  "finished_utc": "2026-12-02T16:14:06.134429+00:00",
+  "passed": 298
+}

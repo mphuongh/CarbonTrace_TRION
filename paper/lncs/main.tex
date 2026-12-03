@@ -1,0 +1,597 @@
+% =====================================================================
+% IS355 – Blockchain Technology · Course project report (Springer LNCS)
+% ---------------------------------------------------------------------
+% Overleaf: New Project > Upload Project > select this .zip.
+%           Menu > Settings: Compiler = pdfLaTeX, Main document = main.tex.
+% Rules (see IS355_Week5_Project_Requirements):
+%   * English, at most 15 pages INCLUDING references, no appendix in the PDF.
+%   * Do not change the class options, fonts, margins or spacing of llncs.
+%   * Every figure/table comes from results/figures and results/tables of your
+%     GitHub repository (copy the files into figures/ and tables/ here).
+%   * Before submitting: set \guidefalse below and delete all [placeholders].
+% =====================================================================
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}      % \toprule \midrule \bottomrule (pandas to_latex uses them)
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}       % \num{131136}, \SI{9.8}{\second}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{cleveref}      % \cref{tab:main} -> "Table 2"
+
+% ---------- Template helpers (remove nothing; switch the guide off) ----------
+\newif\ifguide
+\guidefalse       % Hide the template's authoring guides.
+\definecolor{guidecol}{HTML}{F48120}
+\newcommand{\guide}[1]{\ifguide\par\noindent\fcolorbox{guidecol}{guidecol!8}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\footnotesize\sffamily\textbf{Guide:} #1}}\par\smallskip\fi}
+\newcommand{\ph}[1]{\textcolor{gray}{[#1]}}   % placeholder text: replace it
+
+% Repository information: used in the abstract footnote and in Sect. 4.6
+\newcommand{\repourl}{https://github.com/mphuongh/CarbonTrace_TRION}
+\newcommand{\repotag}{v1.0-report}
+\newcommand{\repocommit}{342c3a2}
+\newcommand{\repolink}{\href{\repourl}{\nolinkurl{github.com/mphuongh/CarbonTrace_TRION}}}
+
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,frame=single,breaklines=true}
+
+\begin{document}
+
+\title{Evaluating Gas and Provenance Trade-offs in Blockchain Carbon-Credit Registries}
+\titlerunning{Gas and Provenance in Carbon-Credit Registries}
+
+\author{Tran Kim Ngan \and Nguyen Thanh Quan \and Ha Minh Phuong}
+\authorrunning{Tran et al.}
+
+\institute{Faculty of Information Systems, University of Information Technology,\\
+Vietnam National University Ho Chi Minh City, Vietnam\\
+\email{\{23520999,23521266,23521241\}@gm.uit.edu.vn}}
+
+\maketitle
+
+\begin{abstract}
+Representing a carbon credit as an individual token, a batch quantity, or
+a serial range changes the transaction cost and the identity a registry
+can preserve. We evaluate three Vyper prototypes and a PostgreSQL
+accounting baseline using the test criteria specified in our Week 4 plan.
+The two registries agreed in all 36 matched functional cases, including
+27 expected rejections. Three fresh replays of the same 100 selected
+Berkeley projects reproduced the issued, retired, and remaining
+quantities exactly, with zero variation across runs. In three controlled
+two-block replacements, the indexer recovered all 11 canonical logs per
+trial, removed four orphan logs per trial, and found zero supply or
+holder-balance mismatches. Median issue and retirement gas did not change
+across 1, 10, and 100 prepared batch IDs within each matched storage
+condition, based on ten calls per operation and condition. In a
+separate 10,000-credit lifecycle, ERC-721-style execution consumed
+\num{2012966000} gas over \num{30000} transactions and retained
+individual token identity. The batch and serial-range designs consumed
+\num{299187} and \num{459568} gas. These results bound the cost and
+provenance trade-off for the tested local configurations and distinguish
+registry accounting consistency from external credit verification.\footnote{Project
+repository: \repolink. Base evidence commit: \texttt{\repocommit}.}
+
+\keywords{Carbon-credit registries \and Smart contracts \and Gas benchmarking \and Provenance}
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+A carbon-credit registry records issued and retired quantities and uses
+identifiers to associate credits with projects. An individual token can
+retain a distinct owner and lifecycle, while one identifier can also
+represent an aggregate quantity. The representation controls how much
+ledger state a transaction touches and whether a holder's balance can be
+traced to an individual unit. Source registries remain responsible for
+the underlying credit definitions and claims~\cite{berkeley,sipthorpe2022,vilkov2023}.
+
+Published work describes adoption, trading and liquidity in carbon-token
+markets. A controlled lifecycle study addresses a different question
+about resource use and internal provenance under common operations. We
+compare three implementations and a transaction-based database and
+retain the four hypotheses and decision rules specified in Week 4
+\cite{swinkels2024,sipthorpe2022,weekfour}.
+
+\begin{description}
+  \item[RQ1] Do the controlled registries reject the specified invalid calls and preserve accounting invariants?
+  \item[RQ2] Do source quantities, events and contract balances reconcile for the selected Berkeley projects?
+  \item[RQ3] Can an index recover canonical state after restart or replacement, and does matched per-call gas change with prepared batch count?
+\end{description}
+We contribute a paired correctness matrix and repeated source replay,
+a three-trial controlled reorganization test verified against contract
+state, and a measured gas and identity comparison including a complete
+10,000-credit lifecycle.
+
+% =====================================================================
+\section{Related Work}\label{sec:related}
+Swinkels studies tokenization, burning and trading activity on a
+blockchain-based voluntary credit exchange. Sipthorpe et al.\ assess
+technology readiness and adoption barriers, and Vilkov and Tian examine
+proposed blockchain applications in carbon markets. Their trading,
+institutional and adoption outcomes provide context for transaction
+auditability. \Cref{tab:related} compares our evaluation directly
+with the original reference paper~\cite{swinkels2024,sipthorpe2022,vilkov2023}.
+
+ERC-20, ERC-721 and ERC-1155 define fungible, individual-token and
+multi-token interfaces. Our implementations add registry-specific
+operations to selected interface ideas. PostgreSQL provides a comparison
+with transactional counters, holder balances and operation records
+\cite{erc20,erc721,erc1155,pgtransactions}.
+
+\begin{table}[t]
+\caption{Original reference paper and CarbonTrace. The studies report
+outcomes for different workloads and units.}\label{tab:related}
+\centering\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{4.5cm}@{}}
+\toprule
+Dimension & Swinkels~\cite{swinkels2024} & CarbonTrace\\
+\midrule
+Question & How are voluntary carbon-credit tokens traded? & How do registry designs differ in gas and traceability?\\
+Evidence & Observed exchange activity in 2021--2022 & Local EVM receipts and Berkeley project replays\\
+Outcomes & Tokenized and burned volume, turnover and liquidity & Gas per lifecycle, project reconciliation and token identity\\
+Role & Market context & ERC-721-style and serial ranges are gas baselines. PostgreSQL is the accounting baseline.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Method}\label{sec:method}
+
+\subsection{Overview}
+\Cref{fig:workflow} retains the six-step Week 4 workflow. An off-chain
+preparer hashes and validates a workbook and builds a replay manifest.
+The EVM registry approves a quota, issues the source total, and retires
+the recorded positive retirement amount. The reconciliation stage reads
+canonical logs and contract balances. PostgreSQL provides the independent
+control implementation. Gas and traceability tests use separately
+constructed workloads, including transfers~\cite{weekfour,repo}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/Fig_method_workflow.pdf}
+\caption{The six-step design. I1 marks controlled lifecycle updates,
+I2 source-derived replay and reconciliation, and I3 the database
+comparison. The dashed line denotes the off-chain and EVM boundary.}\label{fig:workflow}
+\end{figure}
+
+\subsection{Improvement I1: Role-restricted lifecycle with replay and quota checks}
+A verifier approves a pending project. Only an issuer can mint within
+its lifetime quota. The contract binds each batch to a project and
+rejects reused issue or retirement keys. Retirement consumes the
+signer's balance and reduces supply. For issued \(I\), retired \(R\)
+and quota \(Q\), project accounting requires \(0\leq R\leq I\leq Q\).
+Transfers redistribute supply and preserve this invariant.
+
+The paired PostgreSQL harness extends the existing schema in a new
+isolated schema with holder balances and transfer audit records.
+The harness uses database roles for issue and holder actions and
+applies an update and uniquely keyed audit insert in one transaction.
+The saved baseline's sequential Berkeley replay and its schema are
+retained separately. The paired suite compares status, counters, holder
+balances and operation records after equivalent calls~\cite{repo,pgtransactions}.
+
+\subsection{Smart Contract Design}
+\Cref{tab:functions} lists the main ERC-1155-style calls. The ledger
+stores the project source digest, quota and counters, the batch's
+project binding, and balances and supply by token ID. ERC-721-style
+stores an owner and project per token. Retirement clears ownership
+and retains project attribution. The ERC-20 serial-range variant stores
+the start and length of a range and tracks quantities per holder. It
+preserves the range identifier after partial movements without allocating
+the moved units to exact sub-serials. The experiments use the original
+prototype contracts~\cite{repo,erc20,erc721,erc1155}.
+
+\begin{table}[t]
+\caption{Main write calls and their corresponding ledger records.}\label{tab:functions}
+\centering\small
+\begin{tabular}{@{}p{3.15cm}p{2.0cm}>{\raggedright\arraybackslash}p{4.8cm}@{}}
+\toprule
+Call & Actor & State or event\\
+\midrule
+\texttt{registerProject} & Project owner & Pending project and source digest\\
+\texttt{approveProject} & Verifier & Approved status and lifetime quota\\
+\texttt{issueCredits} & Issuer & Batch supply, holder quantity and CreditsIssued\\
+\texttt{safeTransferFrom} & Holder or operator & Balance movements and TransferSingle\\
+\texttt{retireCredits} & Holder & Reduced balances and CreditsRetired\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Off-chain Model / Business Rules}
+The preparer checks identifiers, status, first vintage, positive integral
+issuance and \(0\leq R\leq I\), and verifies that the remaining amount
+equals \(I-R\). It derives a token ID from the Keccak-256 digest of the
+snapshot, registry and project key. The workbook digest is linked to the
+registered project. For the snapshot reconstruction the issued quantity
+becomes the lifetime quota. The workbook counts retirement and cancellation
+in its aggregate field. Quantities are nominal credits, each nominally
+one metric tonne of CO$_2$ equivalent~\cite{berkeley,repo}.
+
+The index stores canonical block heights, hashes and parent links, together
+with log identities keyed by chain, transaction and log index. On restart
+it reads the saved index and validates hashes. On branch replacement it
+walks back to the common ancestor, removes logs above it and fetches the
+canonical suffix. It independently compares the result with a full-range
+log query and logs obtained from all canonical block receipts. It derives
+per-ID issued and retired totals from registry events and holder positions
+from single and batch transfers. A direct view checks each discovered
+holder and the recorded supply. The recovery test also checks token IDs
+and holders encountered on the orphaned branch. The local dashboard
+displays quantities only after reconciling source, events, supply, holder
+balances and database records.
+
+% =====================================================================
+\section{Experimental Setup}\label{sec:setup}
+
+\subsection{Data and Split}
+The frozen Berkeley August 2026 snapshot uses the \texttt{PROJECTS}
+worksheet with headers at row 4. The preparer chooses the first 100
+eligible projects after sorting by registry and project ID. All are
+American Carbon Registry (ACR). The same 100 rows are used for all
+registered reconstructions. The supplemental sample takes the first
+50 ACR and 50 Climate Action Reserve (CAR) records from the eligible set
+and retains its own manifest. The case study reconstructs aggregate
+quantities. Controlled transfers, fault conditions and generated-input
+checks use synthetic fixtures. No training or validation split applies
+\cite{berkeley,repo}.
+
+\subsection{Baselines and Metrics}
+T1-01 compares three fresh configurations with 12 identical ordered
+cases per system. Each accepted operation must produce an appropriate
+record. Rejection must preserve accounting. T1-02 tests agreement
+among source amounts, events and state in three fresh replays.
+T2-01 repeats each of three page orders three times. T2-03 swaps two
+blocks after a common ancestor in each of three independent backends,
+using different valid branch transactions. H3 reads canonical coverage,
+orphan retention and discrepancies among event totals, token supply and
+holder balances.
+
+The matched load benchmark holds the operation amount at three credits
+and prepares 1, 10 or 100 unrelated batch IDs. Separate contexts cover
+a first target mint, first retirement or empty transfer destination
+under cold access, and the equivalent calls with populated target state.
+The third context prewarms two verified storage slots through an access
+list and includes its intrinsic charge in receipt gas. Populated slots
+without an access list are cold on first access in a new transaction.
+The first-write cases for retirement and transfer still require an
+existing issued balance~\cite{eip2929,eip2930}.
+
+\subsection{Tuning, Runs and Statistics}
+In the matched gas experiment each configuration records ten distinct
+inputs from equivalent setup snapshots. We compare medians by load
+within each state condition and archive mean, sample SD and descriptive
+95\% Student intervals. The retained small cross-design evaluation has
+five fresh-contract repeats per design and size at 1 and 100 credits.
+The supplemental Anvil experiment uses one measured lifecycle per
+design and size at 1, 100 and \num{10000}. Receipt totals exclude
+deployment, project setup and verification reads. Transactions within a
+lifecycle are sub-observations. The generated T4 suite uses seed 355 and
+200 examples each for authorization, quota and retirement. The registered
+decisions are engineering criteria. The design contains no tuning or
+inferential test of superiority~\cite{weekfour,repo}.
+
+\subsection{Blockchain Environment}
+The completion runs used Windows 11, Python 3.13.5 and Vyper 0.4.3.
+The controlled reorg, functional, prepared-load and replay experiments
+used eth-tester 0.13.0b1 and Py-EVM 0.12.1b1 with Prague rules. The
+large lifecycle used Anvil 1.7.1 with Prague rules and controlled
+block production. Each run used local development accounts. The
+new role-aware baseline used PostgreSQL 18.3. The historical Berkeley
+SQL replay used PostgreSQL 16.16. Public Sepolia confirmations and fees
+were outside the local execution scope~\cite{vyper,ape,ethtester,anvil,repo}.
+
+\subsection{Hypotheses}
+The acceptance rules in \cref{tab:hyp} come from the original test plan
+and were applied to the saved completion runs~\cite{weekfour}.
+
+\begin{table}[t]
+\caption{Registered Week 4 acceptance rules.}\label{tab:hyp}
+\centering\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{10.6cm}@{}}
+\toprule
+ & Evidence required\\
+\midrule
+H1 & Both registries reject 100\% of the enumerated invalid authorization, quota and retirement calls, with zero invariant violations.\\
+H2 & Every completed eligible row has zero issued and retired deltas, with zero unexplained differences.\\
+H3 & After restart or two-block replacement, recover 100\% of canonical events with zero orphan logs and zero supply or holder-balance mismatches. The replacement requires three independent passing trials.\\
+H4 & The matched median mint and retirement gas at loads 10 and 100 must each be within 25\% of the corresponding load-1 median.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reproducibility}\label{sec:repro}
+The completion analysis checks SHA-256 and recomputes results from
+receipts, block summaries and case records. Run metadata records
+dependency versions, source hashes and base experiment commit
+\texttt{\repocommit}. The archive preserves failed setup attempts and
+records earlier harness hashes where the source subsequently changed.
+The repository's Week 5 reproduction guide lists commands and links to
+the selected runs in analysis \texttt{analysis-002}. The submission
+commit for \texttt{\repotag} is pending
+\cite{repo}.
+
+% =====================================================================
+\section{Results}\label{sec:results}
+
+\subsection{Main Comparison (T1)}\label{sec:res-main}
+For T1-01 the variants agreed on every one of 36 paired calls, with
+nine acceptances and 27 expected rejections. Agreement was
+\(12\pm0\) case pairs per run (mean \(\pm\) sample SD, \(n=3\)).
+Each run finished with 100
+issued, 35 retired and 65 outstanding in the matched fixture.
+The scope is correctness under identical calls. The source-replay SQL
+elapsed times and EVM gas use different metrics.
+
+For T1-02, all 100 rows reconciled in each of three independent EVM
+replays, giving 300 exact project observations on the same projects.
+Issuance, retirement and remaining totals had sample SD zero across
+the three runs. Decoded amounts, direct project counters, per-ID
+supply and holder balances agreed with the manifest. The totals also
+match the previous PostgreSQL Berkeley reconstruction (\cref{tab:main}).
+The separate 50-ACR/50-CAR sensitivity replay verified 100 of 100
+rows in one execution.
+
+\begin{table}[t]
+\caption{Exact state reconstruction in nominal credits. PostgreSQL
+has one historical aggregate replay. Local ERC-1155-style has three
+new replays with identical totals.}\label{tab:main}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & PostgreSQL (\(n=1\)) & ERC-1155-style (\(n=3\))\\
+\midrule
+\input{tables/consistency_rows}
+\end{tabular}
+\end{table}
+
+\subsection{Ablation and Sensitivity (T2)}\label{sec:res-ablation}
+In nine index restores from persisted state, original, shuffled and
+duplicated page streams converged to the same nine canonical logs per
+fixture. Each of three independent replacements changed both block
+hashes after the common ancestor. In each trial four old logs were
+removed, all 11 canonical logs were recovered, and no retained orphans
+or supply/holder mismatches were detected. A separate omitted-page case
+detected two missing logs before a complete rescan restored coverage.
+
+For prepared batch loads of 1, 10 and 100, all 270 measured calls passed
+the state check. \Cref{tab:prepared} gives the per-call mean and SD. The
+maximum relative difference from load 1 was 0\% for both issuance and
+retirement in each matched context. Each call processed three credits,
+so gas per credit is the per-call value divided by three. For populated
+states, prewarming two slots increased total receipt gas by \num{2200}
+in each operation because the explicit access-list charge is included.
+The registered 25\% criterion compares workloads within one context.
+
+\begin{table}[t]
+\caption{Gas per call (mean \(\pm\) sample SD, \(n=10\) per operation,
+storage context and load). Each of the 1, 10 and 100 prepared-ID
+workloads produced the values shown.}\label{tab:prepared}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Target context & Issue & Retire & Transfer\\
+\midrule
+First-write / cold & \(171705.8\pm3.8\) & \(85931.8\pm3.8\) & \(56078\pm0\)\\
+Populated / cold & \(80344.8\pm3.8\) & \(68831.8\pm3.8\) & \(38978\pm0\)\\
+Populated / prewarmed & \(82544.8\pm3.8\) & \(71031.8\pm3.8\) & \(41178\pm0\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The earlier three paired control ablations each changed the tested
+rejection to acceptance when replay uniqueness, quota or batch binding
+was disabled. The separate multi-ID benchmark observed a 47.28\% transfer
+gas saving for one 100-ID batch relative to 100 separate transfers in
+one recorded comparison. Its workload varies the number of IDs
+transferred in a single call.
+
+\subsection{On-chain Cost and Latency (T5)}\label{sec:res-chain}
+In the retained five-run benchmark, the cheapest one-credit lifecycle
+was ERC-721-style at \num{269693} gas. At 100 credits, ERC-1155-style
+used \num{299163} gas, ERC-721-style \num{20197460}, and the serial-range
+design \num{459532}. Sample SD was zero within each of those repeated
+configurations. The Anvil lifecycle at each corresponding smaller
+workload reproduced those recorded totals. Larger workloads distinguish
+the designs' transaction granularities (\cref{fig:chain,tab:large}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/Fig_T5-01_lifecycle_gas.pdf}
+\caption{Measured issue--transfer--retire gas per credit on local Anvil.
+Each point is one lifecycle. Axes are logarithmic and the measurements
+exclude setup and verification reads.}\label{fig:chain}
+\end{figure}
+
+\begin{table}[t]
+\caption{Measured 10,000-credit lifecycle on Anvil. Each design has one
+recorded lifecycle. All operation and lifecycle costs are gas units.}\label{tab:large}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & ERC-1155-style & ERC-721-style & ERC-20 serial-range\\
+\midrule
+Issue & \num{171707} & \num{1115108900} & \num{265081}\\
+Transfer & \num{51135} & \num{292429532} & \num{73853}\\
+Retire & \num{76345} & \num{605427568} & \num{120634}\\
+Lifecycle & \num{299187} & \num{2012966000} & \num{459568}\\
+Transactions & 3 & \num{30000} & 3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The individual-token lifecycle spans 300 controlled blocks. Its busiest
+block used \num{11184956} gas against a local limit of \num{30029122}.
+The previously projected total was \num{2019746000} gas. The measured
+total is 0.336\% below that projection. The gas limit governs each block,
+and the aggregated lifecycle spans many blocks. The earlier separate
+stress test observed rejection of a declared transaction limit one
+unit above the block limit. Sepolia confirmation latency (T5-02) has
+no observed sample under the agreed local scope.
+
+At the Week 4 budgeting price of 2 gwei per gas, the measured
+100-credit totals imply 0.000598326 ETH for ERC-1155-style,
+0.040394920 ETH for ERC-721-style, and 0.000919064 ETH for the range
+design. These are price scenarios. The issue, transfer and retirement
+gas for ERC-1155-style at 100 credits each falls inside the broad
+single-call ranges in the plan~\cite{weekfour}.
+
+\subsection{Functional and Security Tests (T3, T4)}\label{sec:res-sec}
+All 31 deterministic T3 cases and six supplemental receiver, operator
+and batch-shape cases passed. Six deterministic T4 scenarios produced
+the expected outcomes across the functional and index tests. Twenty
+additional duplicate keys were rejected. Of 600 generated cases,
+532 expected rejections preserved accounting and emitted no logs, and
+68 allowed calls preserved the invariants. The role-trust fixture
+accepted an approval from an authorized verifier and reconciliation
+flagged the mismatched source digest. This case tests the boundary of
+what role checks establish.
+
+A separate small traceability fixture exercised partial transfer and
+retirement for all three designs. The 10,000-credit trial additionally
+checked ownership after issue and transfer and verified retained project
+attribution after retirement for every NFT. Each aggregate prototype
+preserves quantity and batch or range identity. Individual source
+serials and independently verified environmental status are outside
+these checks.
+
+\subsection{End-to-End and Robustness (T6, T7)}\label{sec:res-e2e}
+Three browser-based source workflows displayed \num{7984006} issued,
+\num{17666} retired and \num{7966340} outstanding for one verified
+Berkeley row. Three denial workflows refreshed the dashboard after a
+failed issue and retained the original values and canonical log set.
+Mean fixture time was \(3.901\pm2.046\) s for source workflows and
+\(3.201\pm0.465\) s for denial workflows (sample SD, three per workflow).
+These local times include browser startup. The workbook scan occurs
+once before per-run timing.
+
+All three registered synthetic schema conditions were evaluated. The
+complete record passed, missing amounts were rejected, and a duplicate
+ID was flagged. The downloaded Zenodo v1 workbook reports annual flows
+and novel delivery/purchase measures. It does not supply a comparable
+lifetime issued/retired balance for this protocol. The paper's
+two-registry case uses the Berkeley workbook and is a separate
+sensitivity analysis~\cite{zenodo,berkeley}.
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Hypotheses: Expected vs.\ Observed}
+\Cref{tab:verdict} applies the original thresholds. H1 covers the
+enumerated and generated tests. H2 concerns the selected records. H3
+uses a controlled canonical branch replacement on an execution backend.
+H4 holds the workload, bytecode and storage context fixed within each
+comparison.
+
+\begin{table}[t]
+\caption{Observed outcomes and verdicts under the registered criteria.}\label{tab:verdict}
+\centering\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{8.2cm}l@{}}
+\toprule
+ & Observed & Verdict\\
+\midrule
+H1 & 36/36 matched case pairs, 600/600 generated outcomes, zero tested invariant failures. & Supported\\
+H2 & 100/100 exact rows in each of three fresh replays and three successful browser replays. & Supported\\
+H3 & Nine successful index restores and three replacements with 100\% canonical coverage and zero retained orphans or balance mismatches. & Supported\\
+H4 & 0\% maximum matched median mint/retire change across loads, within the 25\% threshold. & Supported\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Is the Improvement Meaningful?}
+At 100 credits, ERC-1155-style used 98.52\% less lifecycle gas than
+ERC-721-style and 34.90\% less than the serial-range baseline.
+At one credit the NFT variant used the least gas.
+The basic 21,000-gas transaction charge gives a lower bound of
+\num{630000000} gas for \num{30000} NFT transactions before calldata
+and execution. Storage context changes local cost substantially, even
+when additional prepared IDs have no observed effect. Five fixed
+cross-design repeats and the matched load study support local
+repeatability. They supply no population inference over networks.
+The Week 4 stability expectation held under the evaluated conditions
+\cite{weekfour,eip2930}.
+
+The exchange outcomes in \cref{tab:related} provide market context.
+The prototype experiments measure gas and state under a controlled workload.
+PostgreSQL reached the same
+aggregate accounting outcomes under the paired protocol and the
+published snapshot. Individual token ownership provides finer
+identity at greater transaction cost for the larger measured workloads.
+We rate the gas advantage as conditional on workload size, storage
+context and the application's required provenance granularity.
+
+\subsection{Error Analysis}
+An omitted retirement page broke event/state agreement until the
+rescan. A block-hash comparison exposed branch changes that a
+transaction-hash deduplication check alone cannot resolve. An
+authorized verifier could approve a source mismatch, meaning source
+validation must remain part of the workflow. Finally, the observed
+gas gap between new and populated slots shows why comparisons require
+comparable storage paths.
+
+% =====================================================================
+\section{Threats to Validity}\label{sec:threats}
+\textbf{Internal.} Fresh backends, identical inputs and explicit storage
+contexts control several confounders. Token representations still
+differ in role checks, events and state operations. The SQL harness
+used a dedicated role-aware schema, distinct from the historical
+aggregate-only schema.
+
+\textbf{External.} The ACR-only original sample and the supplemental
+two-registry sample are deterministic subsets of one snapshot. The
+controlled reorg demonstrates local recovery and uses no distributed
+fork-choice or network delay. Sepolia timing, mainnet fees and broad
+registry coverage remain unmeasured.
+
+\textbf{Construct.} Receipt gas measures EVM resources. Database and
+browser timers measure local elapsed time. Source replay measures
+agreement with the supplied aggregate records. Legal title, climate
+quality and cross-registry double counting require independent
+evidence and governance.
+
+\textbf{Conclusion.} The replays and reorgs have three fixed-condition
+trials each. The 10,000-credit lifecycle has one run per design.
+Reported spread describes these fixtures. Different starting state,
+workloads and provider behavior can alter measurements.
+
+% =====================================================================
+\section{Conclusion and Future Work}\label{sec:conclusion}
+All four Week 4 hypotheses were supported within the registered local
+conditions. Both backends passed 36 paired cases. Three replays
+reconciled all selected projects, three controlled replacements
+recovered canonical state, and matched mint/retire medians changed by
+0\% across prepared loads. The measured 10,000-credit lifecycles
+illustrate the gas cost of retaining individual on-chain identity.
+Future work can evaluate public-network confirmation behavior and
+apply the reconciliation protocol to comparable independent registry
+snapshots.
+
+% =====================================================================
+\begin{credits}
+\subsubsection{Code and Data Availability.} The project repository is
+\href{\repourl}{CarbonTrace\_TRION}. Base experiment commit \texttt{\repocommit}.
+Publication under \texttt{\repotag} is pending. Berkeley v2026-08 is available
+from the version archive. The Zenodo workbook is available under DOI
+\texttt{10.5281/zenodo.11175474}. Exact input hashes and reproduction
+instructions are recorded locally~\cite{berkeley,zenodo,repo}.
+
+\subsubsection{Author Contributions.} The Week 4 plan assigned contract design and
+test planning to Tran Kim Ngan, data mapping and reconciliation planning to
+Nguyen Thanh Quan, and workflow, baseline and integration planning to
+Ha Minh Phuong. Final attributions are subject to author confirmation.
+
+\subsubsection{Use of AI Tools.} OpenAI Codex assisted with experiment
+implementation, artifact verification and manuscript revision. The
+evidence catalog and exact source files are provided for author review.
+
+\subsubsection{\discintname} Disclosure is pending confirmation by the authors.
+\end{credits}
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}

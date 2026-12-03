@@ -27,3 +27,9 @@ dist/
 /results/evidence/
 /results/onchain_berkeley_100_backup/
 /scripts/run_local_replay_backup.py
+# Superseded local exports and unused instructor example figures
+/paper/9T72NK_TRION_IS355_Week5_Report.pdf
+/paper/9T72NK_TRION_IS355_Week5_Report_LaTeX.zip
+/paper/lncs/figures/Fig_T1-01_pr_auc_by_method.pdf
+/paper/lncs/figures/Fig_T5-01_gas_per_record.pdf
+/paper/lncs/figures/Fig_T5-02_latency_ecdf.pdf

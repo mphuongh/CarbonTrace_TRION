@@ -1,0 +1,14 @@
+{
+  "exact_rows": 100,
+  "execution_seconds": 13.378434300000663,
+  "indexed_logs": 592,
+  "issue_receipts": 100,
+  "issued": 51958796,
+  "missing_logs": 0,
+  "projects": 100,
+  "reconciliation_seconds": 84.3619003000058,
+  "remaining": 20508391,
+  "retire_receipts": 96,
+  "retired": 31450405,
+  "supply_mismatches": 0
+}

@@ -1,0 +1,20 @@
+{
+  "database_roles": {
+    "holder": "ctw5_holder",
+    "issuer": "ctw5_issuer",
+    "outsider": "ctw5_outsider",
+    "receiver": "ctw5_receiver"
+  },
+  "evm": {
+    "backend": "PyEVMBackend",
+    "block_gas_limit": 30029122,
+    "chain_id": 131277322940537,
+    "contract": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+    "deployment_block": 1,
+    "fork": "prague",
+    "genesis": "0x0cbd3741244d4a8bb940d683db7e35fae8c514e20278e410c10f34d26fda61dc",
+    "runtime_sha256": "62c0c0f1ae0abfb8a3714c4600c394e7ba4c6bddf2477e863dac3911fea41e38"
+  },
+  "schema": "w5_paired_001_3",
+  "sql_version": "18.3"
+}

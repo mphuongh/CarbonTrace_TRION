@@ -1,0 +1,10 @@
+{
+  "backend": "PyEVMBackend",
+  "block_gas_limit": 30029122,
+  "chain_id": 131277322940537,
+  "contract": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+  "deployment_block": 1,
+  "fork": "prague",
+  "genesis": "0x1ebfe6604bff465e26540726097dfd2467fe25f75ed7fb50e5f95e15dd544849",
+  "runtime_sha256": "62c0c0f1ae0abfb8a3714c4600c394e7ba4c6bddf2477e863dac3911fea41e38"
+}

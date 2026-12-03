@@ -1,0 +1,15 @@
+case,replacement_depth,canonical_logs,indexed_logs,removed_orphan_logs,retained_orphan_logs,supply_mismatches,status,elapsed_seconds,condition,input_logs,missing_before,missing_after,supply_mismatches_after
+T2-03-1,2,11,11,4,0,0,passed,1.448678,,,,,
+T2-03-2,2,11,11,4,0,0,passed,0.735782,,,,,
+T2-03-3,2,11,11,4,0,0,passed,0.572962,,,,,
+T2-01-1-original,,9,9,,,0,passed,0.384947,original,9,,,
+T2-01-1-shuffled,,9,9,,,0,passed,0.355602,shuffled,9,,,
+T2-01-1-duplicated,,9,9,,,0,passed,0.346459,duplicated,18,,,
+T2-01-2-original,,9,9,,,0,passed,0.453535,original,9,,,
+T2-01-2-shuffled,,9,9,,,0,passed,0.36835,shuffled,9,,,
+T2-01-2-duplicated,,9,9,,,0,passed,0.360121,duplicated,18,,,
+T2-01-3-original,,9,9,,,0,passed,0.466999,original,9,,,
+T2-01-3-shuffled,,9,9,,,0,passed,0.363143,shuffled,9,,,
+T2-01-3-duplicated,,9,9,,,0,passed,0.340404,duplicated,18,,,
+T4-06-omitted-page,,,,,,,passed,0.533122,,,2,0,0
+h3-runner,,,,,,,passed,6.734202,,,,,

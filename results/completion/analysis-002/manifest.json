@@ -1,0 +1,44 @@
+{
+  "files": {
+    "Fig_T5-01_lifecycle_gas.pdf": {
+      "bytes": 13891,
+      "sha256": "e03fa29e395534902b528da6db882200cad62247cdc042efb3706ec5463b301b"
+    },
+    "Fig_T5-01_lifecycle_gas.png": {
+      "bytes": 130827,
+      "sha256": "49df770c4e9408ce05610bcf6cb52822142a04f4aa1f8ad6f568f911d87cdf13"
+    },
+    "H4_gas_statistics.csv": {
+      "bytes": 3238,
+      "sha256": "acef3cc310b278395467e37641b73b6715e9da273423d9cfcc8abb28fc978206"
+    },
+    "T1-01_sql_timings.csv": {
+      "bytes": 493,
+      "sha256": "a21965d5b49a7bdaae6d688ac187eccb26c3890708c132154e4df3d2b1ff69ce"
+    },
+    "T2-03_fixture_timings.csv": {
+      "bytes": 186,
+      "sha256": "60da2b859c7dfdb5b9a909af630bb01f5ece5e9d2282469ebf7be779c19a4efc"
+    },
+    "T5_lifecycle_totals.csv": {
+      "bytes": 611,
+      "sha256": "2e7034dabad7416f5e05836232f6b3ae0bd94d9c7d1b9672b8c8f9d833f99222"
+    },
+    "T6_timing_statistics.csv": {
+      "bytes": 1513,
+      "sha256": "06bb7e1be28c7f648ed6c7fa925115c16eec63593a0001ed1f9122a729033473"
+    },
+    "Tab_T2-02_storage_rows.tex": {
+      "bytes": 265,
+      "sha256": "4a6dbee6c71067bd904a54b4c7f202fdb8b72ac18e04f8e4420166e001478d4b"
+    },
+    "Tab_T5-01_lifecycle_rows.tex": {
+      "bytes": 396,
+      "sha256": "5c375f1f89609bbd25457654bc73a414cf0e31418e1cdccaa3b880f16b12fc29"
+    },
+    "verdicts.json": {
+      "bytes": 3113,
+      "sha256": "fd4bf34c9a57788d13ad8edc7918f70f890134c9325c79f1571d0b230a396326"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "path": "data/processed/berkeley_replay_manifest.csv",
+  "projects": 100,
+  "scope": "original ACR-only manifest",
+  "sha256": "b8bf5aebe74d5d3ba713d6e36034d33b1d37b021ce4f9f78135278a82c2038b0",
+  "source_hash": "cda76b917a574713d040ea27a5098cd77f14f33bc87aa9dfafaf87a3f329cd88"
+}

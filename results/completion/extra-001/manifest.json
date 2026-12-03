@@ -1,0 +1,51 @@
+{
+  "failed": 0,
+  "files": {
+    "T7-01-complete.json": {
+      "bytes": 848,
+      "sha256": "61c8300f2b8b05019e983960c31eefa310bd29d76f266be01f6b2f6e67041580"
+    },
+    "T7-01-duplicate-id.json": {
+      "bytes": 1269,
+      "sha256": "96de7c17ebcd31126077e06ef05d0ad9cfae1f01546c6f8dabd5cdc823b1865c"
+    },
+    "T7-01-missing-amounts.json": {
+      "bytes": 435,
+      "sha256": "09deae1ea1359942c8b5aa6f399a909f466bd38696f2631c40d0eef016e0cc63"
+    },
+    "T7-01_zenodo.json": {
+      "bytes": 6361,
+      "sha256": "54bab434b473796338084894aba8af7ab91cce665415ec3a1143d5d5f9787efd"
+    },
+    "cases.csv": {
+      "bytes": 724,
+      "sha256": "e8c4f25447fa1971d561700b72c3c93f22bf47f56d8029cd55fac0140975fd3f"
+    },
+    "configuration.json": {
+      "bytes": 3322,
+      "sha256": "30c9da0390e15fbbf18a8123e62f1e43593ad577a6dd72cf87c93575c508ede2"
+    },
+    "mixed-berkeley-sensitivity/canonical_index.json": {
+      "bytes": 598546,
+      "sha256": "d8a23251aa8f7ec144a07bf7a4e3cfd2de7da79672e12428251158d8a45e031f"
+    },
+    "mixed-berkeley-sensitivity/input.csv": {
+      "bytes": 24573,
+      "sha256": "a2bcb213f1bf9aecc9c118f04c54d78c2cf1dfc2123476aae43f0aff39c01e1c"
+    },
+    "mixed-berkeley-sensitivity/projects.csv": {
+      "bytes": 17365,
+      "sha256": "e833e0331beceda0df1e325123064753d1ab58f992920193a6d832f4b8a96847"
+    },
+    "mixed-berkeley-sensitivity/totals.json": {
+      "bytes": 337,
+      "sha256": "b25cf00341e1e45df59d59a2bac0fb8001b25ad93743726a8c3035c4b4b86194"
+    },
+    "receipts.jsonl": {
+      "bytes": 643121,
+      "sha256": "0ee9fbbf605fc7b51e8025377343532105c986d8bba9b3336df12d0d7efd00b4"
+    }
+  },
+  "finished_utc": "2026-12-02T16:27:24.118806+00:00",
+  "passed": 6
+}

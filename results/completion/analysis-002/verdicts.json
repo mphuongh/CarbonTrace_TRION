@@ -1,0 +1,125 @@
+{
+  "T5-02_Sepolia": {
+    "executed": 0,
+    "planned": 60,
+    "status": "blocked by local-only scope"
+  },
+  "hypotheses": {
+    "H1": {
+      "additional_boundary_cases": 6,
+      "duplicate_key_cases": 20,
+      "generated_cases": 600,
+      "generated_expected_accept": 68,
+      "generated_expected_reject": 532,
+      "paired_accept": 9,
+      "paired_cases": 36,
+      "paired_reject": 27,
+      "supported": true,
+      "t3_cases": 31,
+      "t4_deterministic_without_gap": 5,
+      "verdict": "Supported"
+    },
+    "H2": {
+      "dashboard_replays": 3,
+      "exact_project_observations": 300,
+      "exact_rows_per_run": {
+        "95_ci_high": 100.0,
+        "95_ci_low": 100.0,
+        "mean": 100,
+        "median": 100,
+        "n": 3,
+        "sample_sd": 0.0
+      },
+      "independent_replays": 3,
+      "issued": {
+        "95_ci_high": 51958796.0,
+        "95_ci_low": 51958796.0,
+        "mean": 51958796,
+        "median": 51958796,
+        "n": 3,
+        "sample_sd": 0.0
+      },
+      "mixed_exact": 100,
+      "project_observations": 300,
+      "remaining": {
+        "95_ci_high": 20508391.0,
+        "95_ci_low": 20508391.0,
+        "mean": 20508391,
+        "median": 20508391,
+        "n": 3,
+        "sample_sd": 0.0
+      },
+      "retired": {
+        "95_ci_high": 31450405.0,
+        "95_ci_low": 31450405.0,
+        "mean": 31450405,
+        "median": 31450405,
+        "n": 3,
+        "sample_sd": 0.0
+      },
+      "supported": true,
+      "synthetic_schema_conditions": 3,
+      "verdict": "Supported"
+    },
+    "H3": {
+      "canonical_log_count": {
+        "95_ci_high": 11.0,
+        "95_ci_low": 11.0,
+        "mean": 11,
+        "median": 11,
+        "n": 3,
+        "sample_sd": 0.0
+      },
+      "dashboard_denials": 3,
+      "orphans_removed": {
+        "95_ci_high": 4.0,
+        "95_ci_low": 4.0,
+        "mean": 4,
+        "median": 4,
+        "n": 3,
+        "sample_sd": 0.0
+      },
+      "replacements": 3,
+      "restart": 9,
+      "retained_orphans": 0,
+      "supply_mismatches": 0,
+      "supported": true,
+      "verdict": "Supported"
+    },
+    "H4": {
+      "calls": 270,
+      "max_mint_retire_change_pct": 0.0,
+      "supported": true,
+      "verdict": "Supported"
+    }
+  },
+  "large_workload": {
+    "block_count": 300,
+    "block_gas_limit": 30029122,
+    "difference_pct": -0.335685774349844,
+    "historical_projection": 2019746000,
+    "max_block_gas": 11184956,
+    "measured_erc721_10000": {
+      "credits": 10000,
+      "design": "ERC721",
+      "gas_per_credit": 201296.6,
+      "issue_gas": 1115108900,
+      "lifecycle_gas": 2012966000,
+      "n_lifecycles": 1,
+      "retire_gas": 605427568,
+      "transactions": 30000,
+      "transfer_gas": 292429532
+    }
+  },
+  "runs": {
+    "boundaries": "boundaries-001",
+    "extra": "extra-001",
+    "h1": "h1-001",
+    "h2": "h2-001",
+    "h3": "h3-004",
+    "h4": "h4-001",
+    "lifecycle": "lifecycle-001",
+    "paired": "paired-001",
+    "ui": "ui-002"
+  }
+}

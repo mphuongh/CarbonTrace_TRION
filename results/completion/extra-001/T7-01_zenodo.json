@@ -1,0 +1,223 @@
+{
+  "available": true,
+  "note": "The publisher describes overlap with Berkeley v10. Synthetic schema cases remain separate.",
+  "reason": "Full Dashboard records 2022/2023 conventional annual flows and separate novel purchases/deliveries. The available fields do not supply matching lifetime opening balances and cumulative totals.",
+  "replay_eligible": false,
+  "sha256": "85534b7cd442bd1b4af8b2ffba10dd3d165700158443620ae848111c82ed84ac",
+  "sheets": {
+    "Classification": {
+      "columns": 7,
+      "headers": [
+        [
+          "Source",
+          "Code (if applicable)",
+          "Title",
+          "Methodology Type",
+          "Methodology Status as of December 2023",
+          "Project Classification",
+          "Project Types"
+        ],
+        [
+          "CDM",
+          "AR-AM0014",
+          "Afforestation and reforestation of degraded mangrove habitats --- Version 3.0",
+          "Removal",
+          "Active",
+          "Conventional CDR",
+          "Afforestation and Reforestation"
+        ],
+        [
+          "ARB",
+          null,
+          "ARB Compliance Offset Protocol: U.S. Forest Projects",
+          "Mixed",
+          "Active",
+          "Mixed (Mainly Avoided)",
+          "Improved Forest Management"
+        ],
+        [
+          "CAR",
+          null,
+          "Soil Enrichment Protocol",
+          "Mixed",
+          "Active",
+          "Mixed (Mainly Avoided)",
+          "Sustainable Agriculture"
+        ],
+        [
+          "ACR",
+          null,
+          "Improved Forest Management (IFM) on non federal U.S. Forestlands",
+          "Mixed",
+          "Active",
+          "Mixed (Mainly Avoided)",
+          "Improved Forest Management"
+        ]
+      ],
+      "rows": 146
+    },
+    "Full Dashboard": {
+      "columns": 19,
+      "headers": [
+        [
+          "Project ID",
+          "Project Name",
+          "Voluntary Registry",
+          "Sector",
+          "Project Type (General)",
+          "Project Type (Specific)",
+          "Reduction / Removal",
+          "Methodology / Protocol",
+          "SoCDR Classification",
+          "Region",
+          "Country",
+          "Conventional Retirements (Sold)- 2022",
+          "Conventional Retirements (Sold)- 2023",
+          "Conventional- Issued 2022",
+          "Conventional- Issued 2023",
+          "Novel Purchased (Sold)- 2022",
+          "Novel Purchased (Sold) -2023",
+          "Novel Delivered-2022",
+          "Novel Delivered-2023"
+        ],
+        [
+          "ACR106",
+          "Brickyard LFG to Energy",
+          "ACR",
+          "Waste Management",
+          "Landfill Gas Capture & Combustion",
+          "Landfill Methane",
+          "Reduction",
+          "Monitoring, Reporting and Verification Protocol for Landfill Gas Combustion",
+          "Emission Reduction",
+          "North America",
+          "United States",
+          14122,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ACR110",
+          "Chicago LFG to Energy",
+          "ACR",
+          "Waste Management",
+          "Landfill Gas Capture & Combustion",
+          "Landfill Methane",
+          "Reduction",
+          "Monitoring, Reporting and Verification Protocol for Landfill Gas Combustion",
+          "Emission Reduction",
+          "North America",
+          "United States",
+          0,
+          52219,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ACR112",
+          "Dolton LFG to Energy",
+          "ACR",
+          "Waste Management",
+          "Landfill Gas Capture & Combustion",
+          "Landfill Methane",
+          "Reduction",
+          "Monitoring, Reporting and Verification Protocol for Landfill Gas Combustion",
+          "Emission Reduction",
+          "North America",
+          "United States",
+          0,
+          22044,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ACR114",
+          "GreenTrees ACRE (Advanced Carbon Restored Ecosystem)",
+          "ACR",
+          "Forestry & Land Use",
+          "Forest Carbon",
+          "Afforestation/Reforestation",
+          "Mixed",
+          "Afforestation and Reforestation of Degraded Lands",
+          "Mixed (Mainly CDR)",
+          "North America",
+          "United States",
+          506841,
+          437290,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "rows": 3468
+    },
+    "README": {
+      "columns": 7,
+      "headers": [
+        [
+          "Database",
+          "Registry Coverage",
+          "Date Coverage",
+          "Last Updated",
+          "Link",
+          "Coverage",
+          "Notes"
+        ],
+        [
+          "Berkeley",
+          "American Carbon Registry, Verra, Gold Standard, Climate Action Reserve",
+          "Jan 2022- October 2023 (Manual Update November and December 2023)",
+          "2024-02-01T00:00:00",
+          "https://gspp.berkeley.edu/research-and-impact/centers/cepp/projects/berkeley-carbon-trading-project/offsets-database",
+          "Offsetting Projects that were \"active\"= credits issued or retired in either 2022 or 2023.",
+          "Includes ARB compliance offsets as these are also project based mitigation investments, including removals."
+        ],
+        [
+          "CDR.fyi",
+          "Carbonfuture, non-registered credits (Puro excl.)",
+          "Jan 2022- December 2023",
+          "2024-01-31T00:00:00",
+          "www.cdr.fyi",
+          "Deliveries from Carbonfuture and the majority of unregistred, presold novel removal credits",
+          null
+        ],
+        [
+          "Puro",
+          "Puro",
+          "Jan 2022- December 2023",
+          "2024-01-31T00:00:00",
+          "https://puro.earth/",
+          "Issuances and retirements of Puro CDR credits.",
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "rows": 17
+    }
+  },
+  "url": "https://zenodo.org/records/11175474"
+}

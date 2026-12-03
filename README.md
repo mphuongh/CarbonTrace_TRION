@@ -2,6 +2,8 @@
 
 > **Educational research prototype (IS355).** Token records are not certified real-world carbon credits. The three token designs are experimental-style implementations, **not** audited or guaranteed fully compliant with ERC standards. This repository reports local experimental measurements; it is not a production registry.
 
+**Week 5 report.** [PDF](paper/final/9T72NK_TRION_IS355_Week5_Report.pdf) · [Overleaf ZIP](paper/final/9T72NK_TRION_IS355_Week5_Report_LaTeX.zip) · [Submission audit](docs/FINAL_SUBMISSION_AUDIT.md) · [Reproduction instructions](docs/WEEK5_REPRODUCTION.md).
+
 ## Research objective
 
 Evaluate the trade-offs between transaction gas, provenance granularity, and data integrity for carbon-credit issuance, transfer, and retirement. The evaluated designs are:
@@ -82,7 +84,7 @@ The prepared 100-project input is `data/processed/berkeley_replay_manifest.csv`.
 | T6 | PostgreSQL replay, constraints, latency and reconciliation | `results/baseline/`, `results/tables/T6_*` |
 | T7 | Evidence audit, ablation, research findings | `results/RESULTS_MANIFEST.csv`, `results/tables/T7_*` |
 
-Rebuild **derived tables only** from already recorded evidence:
+Rebuild the historical derived tables in a disposable checkout:
 
 ```bash
 make tables
@@ -90,7 +92,7 @@ make results
 make verify
 ```
 
-`make results` also refreshes the evidence manifest. **These targets do not rerun raw EVM transactions or database ingestion.** `make verify` independently compares SHA-256 checksums of current indexed evidence against the saved manifest; it checks integrity, not experiment correctness or clean-room reproducibility.
+`make results` also refreshes the historical evidence manifest. `make verify` compares SHA-256 checksums against the saved manifest. For the Week 5 paper analysis, use `make report-results` in a disposable checkout and see the [Week 5 commands](docs/WEEK5_REPRODUCTION.md). Both analysis targets work from saved data without chain or database execution.
 
 To produce a new cross-design gas measurement in a correctly configured Ape local environment:
 
@@ -135,7 +137,7 @@ python baseline/evaluate_postgres.py
 
 - **Gas is not latency.** PostgreSQL statement timings and EVM gas usage must not be compared as if they have the same units or scope.
 - ERC-721 uses one NFT per credit; ERC-1155 batches quantities per token ID; ERC-20-style stores balances per range. Differences in provenance functionality are part of the observed trade-off.
-- N=10,000 ERC-721 gas values in the block feasibility analysis are **projections from N=100**, not measurements; aggregate multi-transaction gas is not single-transaction or single-block gas.
+- The historical block feasibility CSV contains N=10,000 ERC-721 projections. The completion archive measures that workload across 300 local blocks and preserves both results with separate evidence labels.
 - The controlled local EVM does not model real-world network congestion, public-chain confirmation time, finality, reorg effects, or mainnet cost variability.
 - Aggregate reconstruction from Berkeley totals does not establish individual environmental quality, ownership history, or chronological event authenticity.
 - No comprehensive EIP-conformance, security audit, matched PostgreSQL-versus-chain throughput experiment, or production deployment is claimed.
@@ -152,3 +154,9 @@ See `results/DEVIATIONS.md`, `results/tables/T7_threats_to_validity.md`, and `re
 6. For fully fresh experiments, separately prepare the Berkeley workbook, local EVM, and PostgreSQL test database; record new environment details, logs, manifest and hashes.
 
 **Do not create the final `v1.0-report` tag until the LNCS paper, slides, README, results, and clean-checkout test have been reviewed.**
+
+## Week 5 completion archive
+
+The experiment completion work is archived separately under `results/completion/`. The benchmark and scenario descriptions above refer to the earlier evidence snapshot. The completion archive adds the registered functional, replay, reorganization and prepared-load runs, plus local dashboard tests and a measured 10,000-credit lifecycle.
+
+See the [completion matrix](docs/WEEK5_COMPLETION_MATRIX.md), [local reproduction guide](docs/WEEK5_REPRODUCTION.md), and [validated analysis](results/completion/analysis-002/verdicts.json). Sepolia confirmation latency remains unmeasured under the local-only scope.

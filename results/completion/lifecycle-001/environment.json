@@ -1,0 +1,10 @@
+{
+  "binary_sha256": "5c2217d266135a6fbe5faaccccb1e9eb2ddc1d06f8aabeef5fdb16d9846e4880",
+  "block_gas_limit": 30029122,
+  "chain_id": 31337,
+  "client_version": "anvil/v1.7.1",
+  "fork": "prague",
+  "network": "isolated untethered loopback, no remote fork",
+  "transactions_per_wave": 100,
+  "version": "anvil Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Timestamp: 2026-05-08T07:54:39.315067700Z (1778226879)\nBuild Profile: dist\n"
+}

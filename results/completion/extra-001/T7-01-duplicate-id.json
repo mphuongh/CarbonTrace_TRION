@@ -1,0 +1,50 @@
+{
+  "accepted": [
+    {
+      "canonical_key": "synthetic-t7|demo|a-001|2021",
+      "issued": 100,
+      "mint_key": "330319dee32a39e17a822da12d0068a325be9149b2a869167fb6dd435ad1db2c",
+      "outstanding": 65,
+      "project_id": "A-001",
+      "registry": "DEMO",
+      "retire_key": "3bb2679d72b70f9f44025e5f2984379624a12d87509843752a4f656f6c44d9b5",
+      "retired": 35,
+      "source_id": "SYNTHETIC-T7",
+      "source_sha256": "9db2aed61343ac98b14d6c49054212b1bfda9585e372d7e1c2b24799a8489d4f",
+      "unit": "tCO2e",
+      "vintage": "2021"
+    }
+  ],
+  "input": [
+    {
+      "issued": "100",
+      "project_id": "A-001",
+      "registry": "DEMO",
+      "retired": "35",
+      "source_id": "SYNTHETIC-T7",
+      "status": "Issued",
+      "unit": "tCO2e",
+      "vintage": "2021"
+    },
+    {
+      "issued": "100",
+      "project_id": "A-001",
+      "registry": "DEMO",
+      "retired": "35",
+      "source_id": "SYNTHETIC-T7",
+      "status": "Issued",
+      "unit": "tCO2e",
+      "vintage": "2021"
+    }
+  ],
+  "rejected": [
+    {
+      "project_id": "A-001",
+      "reason_codes": "E07",
+      "registry": "DEMO",
+      "row_index": 3,
+      "source_id": "SYNTHETIC-T7",
+      "vintage": "2021"
+    }
+  ]
+}

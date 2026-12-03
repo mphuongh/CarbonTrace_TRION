@@ -1,0 +1,7 @@
+case,sheets,replay_eligible,status,elapsed_seconds,source_type,accepted,rejected,reasons,planned,projects,exact_rows,issue_receipts,retire_receipts,indexed_logs,missing_logs,supply_mismatches,issued,retired,remaining,execution_seconds,reconciliation_seconds
+T7-01-source-inspection,3,False,passed,0.069757,,,,,,,,,,,,,,,,,
+T7-01-complete,,,passed,0.001347,synthetic,1,0,,,,,,,,,,,,,,
+T7-01-missing-amounts,,,passed,0.001052,synthetic,0,1,E04,,,,,,,,,,,,,
+T7-01-duplicate-id,,,passed,0.001455,synthetic,1,1,E07,,,,,,,,,,,,,
+mixed-berkeley-sensitivity,,,passed,119.444669,,,,,False,100,100,100,99,598,0,0,49115875,30765495,18350380,17.873366600004374,93.17655620000005
+extra-runner,,,passed,120.037848,,,,,,,,,,,,,,,,,

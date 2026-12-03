@@ -1,0 +1,15 @@
+case,replacement_depth,status,error,elapsed_seconds,condition
+T2-03-1,2,failed,"AssertionError: deploy: receipt status 0, expected True",0.996094,
+T2-03-2,2,failed,"AssertionError: deploy: receipt status 0, expected True",0.076404,
+T2-03-3,2,failed,"AssertionError: deploy: receipt status 0, expected True",0.042487,
+T2-01-1-original,,failed,"AssertionError: deploy: receipt status 0, expected True",0.04304,original
+T2-01-1-shuffled,,failed,"AssertionError: deploy: receipt status 0, expected True",0.042051,shuffled
+T2-01-1-duplicated,,failed,"AssertionError: deploy: receipt status 0, expected True",0.045686,duplicated
+T2-01-2-original,,failed,"AssertionError: deploy: receipt status 0, expected True",0.044896,original
+T2-01-2-shuffled,,failed,"AssertionError: deploy: receipt status 0, expected True",0.042541,shuffled
+T2-01-2-duplicated,,failed,"AssertionError: deploy: receipt status 0, expected True",0.041578,duplicated
+T2-01-3-original,,failed,"AssertionError: deploy: receipt status 0, expected True",0.040247,original
+T2-01-3-shuffled,,failed,"AssertionError: deploy: receipt status 0, expected True",0.048491,shuffled
+T2-01-3-duplicated,,failed,"AssertionError: deploy: receipt status 0, expected True",0.043756,duplicated
+T4-06-omitted-page,,failed,"AssertionError: deploy: receipt status 0, expected True",0.055334,
+h3-runner,,passed,,1.568846,

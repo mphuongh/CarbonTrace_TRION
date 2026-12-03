@@ -1,0 +1,38 @@
+{
+  "chain": {
+    "backend": "PyEVMBackend",
+    "block_gas_limit": 30029122,
+    "chain_id": 131277322940537,
+    "contract": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+    "deployment_block": 1,
+    "fork": "prague",
+    "genesis": "0xd2338ffc0e7e6857e330cdea66379a0339b5ad5ac0d00647c77ca275a0660aae",
+    "runtime_sha256": "62c0c0f1ae0abfb8a3714c4600c394e7ba4c6bddf2477e863dac3911fea41e38"
+  },
+  "data_origin": "synthetic denial fixture",
+  "normalized": {
+    "canonical_key": "synthetic-t6|demo|t6-02-2|2021",
+    "issued": 40,
+    "mint_key": "5713ac4096ed9235306477bb0ede53ce29394e76880924e67f49c098d8bcaca7",
+    "outstanding": 40,
+    "project_id": "T6-02-2",
+    "registry": "DEMO",
+    "retire_key": "630cb3a77e031dcb751bdf0950076661a83ea64ea0e5a5a6edfed79bb9b12d03",
+    "retired": 0,
+    "source_id": "SYNTHETIC-T6",
+    "source_sha256": "4708e6ad7ca4833cab12cacb7a7a8bcbb8435af35a13647adcd3a57b441b9e8a",
+    "unit": "tCO2e",
+    "vintage": "2021"
+  },
+  "raw": {
+    "issued": "40",
+    "project_id": "T6-02-2",
+    "registry": "DEMO",
+    "retired": "0",
+    "source_id": "SYNTHETIC-T6",
+    "status": "Issued",
+    "unit": "tCO2e",
+    "vintage": "2021"
+  },
+  "token": 108568896504571007465680607174787790972419480111716683846880602181297939214577
+}

@@ -1,0 +1,52 @@
+{
+  "configuration": {
+    "backend": "eth-tester with Py-EVM, fresh instance per independent trial",
+    "compiler": "Vyper 0.4.3",
+    "gas_deviation_limit_pct": 25,
+    "gas_prepared_ids": [
+      1,
+      10,
+      100
+    ],
+    "gas_repetitions": 10,
+    "generated_cases_per_rule": 200,
+    "matched_repetitions": 3,
+    "network_scope": "local only",
+    "protocol": "IS355 Week 4 sections 2.1\u20132.5 and experiment completion plan",
+    "reorg_depth": 2,
+    "reorg_repetitions": 3,
+    "replay_input": "data/processed/berkeley_replay_manifest.csv",
+    "replay_registry_scope": "original 100-project ACR-only selection",
+    "replay_repetitions": 3,
+    "restart_repetitions": 3,
+    "seed": 355,
+    "ui_repetitions": 3
+  },
+  "git_head": "342c3a23698b4e65d1ae8a86d9f917979477ef0a",
+  "packages": {
+    "eth-tester": "0.13.0b1",
+    "hypothesis": null,
+    "psycopg": null,
+    "py-evm": "0.12.1b1",
+    "vyper": "0.4.3",
+    "web3": "7.16.0"
+  },
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "python": "3.13.5",
+  "scenario_group": "h3",
+  "source_sha256": {
+    "configs/week5_completion.json": "4c01888e4ddbccf110e18ac647d15f46aee221d7af1f2330971de0b11d4eafd1",
+    "contracts/CarbonTrace.vy": "fc8c19a7c5168dd50f3461391652294053a12bb82179731f14d29c9ad37d3adb",
+    "contracts/CarbonTrace20.vy": "5a4fc62ab555c5b12ecf5f60429ba69c8620aaba955e5e310a579f5e9825f520",
+    "contracts/CarbonTrace721.vy": "cf154e39cb8fc036d45dc004485a1ed55090091edbeb5bb3ec1ee5d9af8ba9b8",
+    "contracts/CarbonTraceNoProvenance.vy": "876994c4ab623c4397fb22a316a0d1fe216dc839f41afa05b3059370fab39abc",
+    "contracts/CarbonTraceNoQuota.vy": "f354a0bcf9025933f06c2f20da89b3972f247d9b6d0544560220e51b5d606871",
+    "contracts/CarbonTraceNoReplay.vy": "e2e6434835399a4dc2aa926ec375ff08492bf34917c634a90d29d616191de8e7",
+    "scripts/week5/common.py": "4ce6b363002bc23389f3838fcf69ede8e1d2978e71eda465fabd1e67a8989c30",
+    "scripts/week5/gas.py": "2d042bb599459b0a1484a221544155aee26c52fb4c3265dbf5a9239af5e3a263",
+    "scripts/week5/indexing.py": "a974f6adaffe0697937dee5f400add67f0489db068c152c35abcbadffef78172",
+    "scripts/week5/run.py": "7cbee3265bc33fd0cfc5723e1cd6ffad09f4c90d8190c6e376ce1349849ba4ca"
+  },
+  "started_utc": "2026-12-02T16:09:47.613534+00:00"
+}

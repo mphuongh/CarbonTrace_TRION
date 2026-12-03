@@ -1,0 +1,11 @@
+# Evidence manifests hash file bytes, including line endings.
+/results/** -text
+/data/processed/** -text
+# Run configuration records raw source SHA-256 values.
+/baseline/schema.sql -text
+/contracts/** -text
+/configs/week5_completion.json -text
+/scripts/week5/** -text
+/tests/fixtures/Week5Receiver.vy -text
+# The Overleaf archive is a byte-for-byte copy of its source files.
+/paper/lncs/** -text

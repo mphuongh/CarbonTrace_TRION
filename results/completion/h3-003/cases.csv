@@ -1,0 +1,15 @@
+case,replacement_depth,status,error,elapsed_seconds,condition
+T2-03-1,2,failed,AttributeError: 'dict' object has no attribute 'args',1.273407,
+T2-03-2,2,failed,AttributeError: 'dict' object has no attribute 'args',0.305888,
+T2-03-3,2,failed,AttributeError: 'dict' object has no attribute 'args',0.336194,
+T2-01-1-original,,failed,AttributeError: 'dict' object has no attribute 'args',0.310859,original
+T2-01-1-shuffled,,failed,AttributeError: 'dict' object has no attribute 'args',0.311456,shuffled
+T2-01-1-duplicated,,failed,AttributeError: 'dict' object has no attribute 'args',0.289477,duplicated
+T2-01-2-original,,failed,AttributeError: 'dict' object has no attribute 'args',0.3135,original
+T2-01-2-shuffled,,failed,AttributeError: 'dict' object has no attribute 'args',0.282686,shuffled
+T2-01-2-duplicated,,failed,AttributeError: 'dict' object has no attribute 'args',0.31202,duplicated
+T2-01-3-original,,failed,AttributeError: 'dict' object has no attribute 'args',0.303018,original
+T2-01-3-shuffled,,failed,AttributeError: 'dict' object has no attribute 'args',0.33849,shuffled
+T2-01-3-duplicated,,failed,AttributeError: 'dict' object has no attribute 'args',0.276337,duplicated
+T4-06-omitted-page,,failed,AttributeError: 'dict' object has no attribute 'args',0.27463,
+h3-runner,,passed,,4.933046,

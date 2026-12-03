@@ -1,0 +1,19 @@
+{
+  "failed": 13,
+  "files": {
+    "cases.csv": {
+      "bytes": 1376,
+      "sha256": "2d30150312c04a176c747b99cc609f7394257508a012dd7cc70499e616d7885b"
+    },
+    "configuration.json": {
+      "bytes": 2285,
+      "sha256": "181278f2ed1e7bcfa218a8f0d842c6f64871ca01f36ab725c6db5a62c45f3ed1"
+    },
+    "receipts.jsonl": {
+      "bytes": 6930,
+      "sha256": "53edb8d31f6b721661f582250f384b846c1b1514284b0ca1e2d8805477e3dd0e"
+    }
+  },
+  "finished_utc": "2026-12-02T16:08:37.135302+00:00",
+  "passed": 1
+}

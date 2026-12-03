@@ -1,0 +1,24 @@
+{
+  "files": {
+    "Fig_T5-01_lifecycle_gas.pdf": {
+      "bytes": 13891,
+      "sha256": "e03fa29e395534902b528da6db882200cad62247cdc042efb3706ec5463b301b"
+    },
+    "Fig_T5-01_lifecycle_gas.png": {
+      "bytes": 130827,
+      "sha256": "49df770c4e9408ce05610bcf6cb52822142a04f4aa1f8ad6f568f911d87cdf13"
+    },
+    "H4_gas_statistics.csv": {
+      "bytes": 3238,
+      "sha256": "acef3cc310b278395467e37641b73b6715e9da273423d9cfcc8abb28fc978206"
+    },
+    "T5_lifecycle_totals.csv": {
+      "bytes": 611,
+      "sha256": "2e7034dabad7416f5e05836232f6b3ae0bd94d9c7d1b9672b8c8f9d833f99222"
+    },
+    "verdicts.json": {
+      "bytes": 3037,
+      "sha256": "1acb842f88bbc33577dad6107e67a3475fc0b74be111d8a3bc270a78dd2788cd"
+    }
+  }
+}

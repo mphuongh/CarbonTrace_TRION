@@ -1,0 +1,5 @@
+case,repetition,projects,exact_rows,issue_receipts,retire_receipts,indexed_logs,missing_logs,supply_mismatches,issued,retired,remaining,execution_seconds,reconciliation_seconds,status,elapsed_seconds
+T1-02-1,1,100,100,100,96,592,0,0,51958796,31450405,20508391,15.952606099999684,73.92364760000055,passed,90.894024
+T1-02-2,2,100,100,100,96,592,0,0,51958796,31450405,20508391,12.40944500000478,98.37206729999889,passed,110.849939
+T1-02-3,3,100,100,100,96,592,0,0,51958796,31450405,20508391,13.378434300000663,84.3619003000058,passed,97.818699
+h2-runner,,,,,,,,,,,,,,passed,299.586026

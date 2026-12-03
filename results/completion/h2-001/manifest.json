@@ -1,0 +1,63 @@
+{
+  "failed": 0,
+  "files": {
+    "T1-02-1/canonical_index.json": {
+      "bytes": 592660,
+      "sha256": "b140ead6eef87dd5bf7e465bcc3f5be737a6b23f07d08a76aa5b3ab1e64d207e"
+    },
+    "T1-02-1/projects.csv": {
+      "bytes": 17548,
+      "sha256": "0b283c30ba69d915ffb708fc6785e19c84c34e6fc4536271112ed552bb1c6dd9"
+    },
+    "T1-02-1/totals.json": {
+      "bytes": 337,
+      "sha256": "8ac1b90dcabe718ea31dd7fd3aa53b33be4e6ec71552ff5b134f8c7f2e6cc140"
+    },
+    "T1-02-2/canonical_index.json": {
+      "bytes": 592660,
+      "sha256": "89399f288c102ee9ef21f60572180aac313ea60d4d75376274ed18360563dbbd"
+    },
+    "T1-02-2/projects.csv": {
+      "bytes": 17548,
+      "sha256": "0b283c30ba69d915ffb708fc6785e19c84c34e6fc4536271112ed552bb1c6dd9"
+    },
+    "T1-02-2/totals.json": {
+      "bytes": 336,
+      "sha256": "87120eabac4d9851ceb1641d7313176e7d1b19f7bf94bdab7d77ba6fa8be4423"
+    },
+    "T1-02-3/canonical_index.json": {
+      "bytes": 592660,
+      "sha256": "99e04e51afcdb62d6b5d5451fee8bf4129fafda4e8ed88ff53cfb7a6341d2d99"
+    },
+    "T1-02-3/projects.csv": {
+      "bytes": 17548,
+      "sha256": "0b283c30ba69d915ffb708fc6785e19c84c34e6fc4536271112ed552bb1c6dd9"
+    },
+    "T1-02-3/totals.json": {
+      "bytes": 336,
+      "sha256": "477e0669945dc94b875ca709fcfcd9396cb61268dc0465a8623271bdb782bfd7"
+    },
+    "T1-02_input.json": {
+      "bytes": 292,
+      "sha256": "ba07aac301cfa0ed040dcac6b88588b7a266a613b4e1fc0b9418024ca755f8c5"
+    },
+    "T1-02_summary.csv": {
+      "bytes": 711,
+      "sha256": "428832a589e8a63f2f5fe4a047dc08a219d3d81c854697cc545d6ff841fdaa9f"
+    },
+    "cases.csv": {
+      "bytes": 587,
+      "sha256": "c26907c202d3ae2935d18ab2e9a769e9c920b8056215222c1e9ddc4fde4826b8"
+    },
+    "configuration.json": {
+      "bytes": 3319,
+      "sha256": "240a67b2d4f23160ae93ad4b67fa94d37c0756e3b6c6ffe5d1f94bab7b939e2e"
+    },
+    "receipts.jsonl": {
+      "bytes": 1865988,
+      "sha256": "4f84fd769aaf4bd87b559245291f4d16f1f00623e3ab702c51ecfad2fe5707fd"
+    }
+  },
+  "finished_utc": "2026-12-02T16:28:27.805637+00:00",
+  "passed": 4
+}

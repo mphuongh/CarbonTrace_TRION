@@ -1,0 +1,19 @@
+{
+  "protocol": "IS355 Week 4 sections 2.1–2.5 and experiment completion plan",
+  "seed": 355,
+  "backend": "eth-tester with Py-EVM, fresh instance per independent trial",
+  "compiler": "Vyper 0.4.3",
+  "reorg_repetitions": 3,
+  "reorg_depth": 2,
+  "restart_repetitions": 3,
+  "gas_prepared_ids": [1, 10, 100],
+  "gas_repetitions": 10,
+  "gas_deviation_limit_pct": 25,
+  "generated_cases_per_rule": 200,
+  "replay_repetitions": 3,
+  "matched_repetitions": 3,
+  "ui_repetitions": 3,
+  "replay_input": "data/processed/berkeley_replay_manifest.csv",
+  "replay_registry_scope": "original 100-project ACR-only selection",
+  "network_scope": "local only"
+}

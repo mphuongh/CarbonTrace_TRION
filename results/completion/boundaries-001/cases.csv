@@ -1,0 +1,8 @@
+case,receiver_accepts,receipt_status,log_count,status,elapsed_seconds
+T3-receiver-safeTransferFrom-accept,True,1,1,passed,0.069542
+T3-receiver-safeBatchTransferFrom-accept,True,1,1,passed,0.077401
+T3-receiver-safeTransferFrom-reject,False,0,0,passed,0.06794
+T3-receiver-safeBatchTransferFrom-reject,False,0,0,passed,0.073504
+T3-operator-self-approval,,0,0,passed,0.030776
+T3-batch-shape,,0,0,passed,0.02464
+boundaries-runner,,,,passed,1.614705

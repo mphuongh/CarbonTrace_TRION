@@ -1,0 +1,23 @@
+{
+  "accepted": [],
+  "input": [
+    {
+      "project_id": "A-001",
+      "registry": "DEMO",
+      "source_id": "SYNTHETIC-T7",
+      "status": "Issued",
+      "unit": "tCO2e",
+      "vintage": "2021"
+    }
+  ],
+  "rejected": [
+    {
+      "project_id": "A-001",
+      "reason_codes": "E04",
+      "registry": "DEMO",
+      "row_index": 2,
+      "source_id": "SYNTHETIC-T7",
+      "vintage": "2021"
+    }
+  ]
+}

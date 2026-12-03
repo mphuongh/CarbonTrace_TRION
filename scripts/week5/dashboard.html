@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarbonTrace local reconciliation</title>
+<style>
+body{max-width:46rem;margin:4rem auto;padding:0 1rem;font:17px/1.5 system-ui;color:#182b3b;background:#f6f9fa}
+main{padding:2rem;background:#fff;border:1px solid #ccd9dc;border-radius:.5rem}
+h1{line-height:1.2;margin:0 0 1rem}dl{display:grid;grid-template-columns:auto 1fr;gap:.75rem 2rem}
+dd{margin:0;font-variant-numeric:tabular-nums;font-weight:600}
+button{font:inherit;padding:.5rem 1rem;color:white;background:#155a4c;border:0;border-radius:.3rem}
+button:focus-visible{outline:3px solid #1267c2;outline-offset:3px}#status{min-height:1.5rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>CarbonTrace reconciliation</h1>
+  <p id="project"></p>
+  <dl>
+    <dt>Issued</dt><dd id="issued"></dd>
+    <dt>Retired</dt><dd id="retired"></dd>
+    <dt>Outstanding</dt><dd id="remaining"></dd>
+    <dt>Supply and holders</dt><dd id="holder_status"></dd>
+    <dt>Source and event quantities</dt><dd id="source_status"></dd>
+  </dl>
+  <button type="button" id="refresh">Refresh balances</button>
+  <p role="status" id="status"></p>
+</main>
+<script>
+async function refresh() {
+  const status = document.querySelector('#status');
+  status.textContent = 'Loading';
+  try {
+    const response = await fetch('/state', {cache: 'no-store'});
+    if (!response.ok) throw new Error('State unavailable');
+    const snapshot = await response.json();
+    for (const field of ['project', 'issued', 'retired', 'remaining', 'holder_status', 'source_status']) {
+      document.getElementById(field).textContent = snapshot[field];
+    }
+    status.textContent = 'Balances loaded';
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+document.getElementById('refresh').addEventListener('click', refresh);
+refresh();
+</script>
+</body>
+</html>

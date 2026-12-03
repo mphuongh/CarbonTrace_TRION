@@ -1,0 +1,27 @@
+{
+  "failed": 0,
+  "files": {
+    "T3_environment.json": {
+      "bytes": 380,
+      "sha256": "f99226683869be361a7163ec7c1aeb1acd788163c15045cfefb4f9a0483dc1cb"
+    },
+    "cases.csv": {
+      "bytes": 160228,
+      "sha256": "0e10de5ba27e72f18da27711cb54a6c45679daa6b20ebb4013b3283f2d796f31"
+    },
+    "configuration.json": {
+      "bytes": 2697,
+      "sha256": "7fa3b635083433d76e9d423c1506f01ce843da8eb11d604a4e20b542b0511374"
+    },
+    "generated_environment.json": {
+      "bytes": 380,
+      "sha256": "e69a5cf84003e546edd3544289f26a43ad968c60edd3eed665a9e9eccc4c006f"
+    },
+    "receipts.jsonl": {
+      "bytes": 550262,
+      "sha256": "eb7c59ac271c8cb8546e5dfb3ec415c96eef3e383eefeae89decdd8b039e96eb"
+    }
+  },
+  "finished_utc": "2026-12-02T16:19:26.478632+00:00",
+  "passed": 657
+}

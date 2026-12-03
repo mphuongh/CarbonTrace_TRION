@@ -1,0 +1,43 @@
+{
+  "failed": 0,
+  "files": {
+    "T1-01-1_environment.json": {
+      "bytes": 627,
+      "sha256": "7751cd577b92e299a2228a32494afb3160cecebef67d41a21746cc4219750dcb"
+    },
+    "T1-01-2_environment.json": {
+      "bytes": 627,
+      "sha256": "38714ac655e9c5a87ddd1bc578c4ae4aebb76dda28cc9a491be33537a89ea637"
+    },
+    "T1-01-3_environment.json": {
+      "bytes": 627,
+      "sha256": "a7212758ca3615ce3edb9a12fb89f99941f550981d1c6bc931bc50f836d4a642"
+    },
+    "T1-01_fixture.json": {
+      "bytes": 248,
+      "sha256": "ea6afaef9a19aefbb63b0ea5775cb4e274fa59bb5aedc24d2650b3e9faa0156a"
+    },
+    "T1-01_pairs.csv": {
+      "bytes": 5161,
+      "sha256": "18ea5843d2c348dca6da1b552afbd8c0522f1278d531cea233b5595279d13612"
+    },
+    "T1-01_summary.csv": {
+      "bytes": 111,
+      "sha256": "5c4a690ac9810378abb43294a6549cc7f12a4ff0b5c3abe6b10886232ad28779"
+    },
+    "cases.csv": {
+      "bytes": 2803,
+      "sha256": "c2e34fa332e6696f57271b6bfd8d1e1287fee1b40d377e291579451bdd536893"
+    },
+    "configuration.json": {
+      "bytes": 3333,
+      "sha256": "7b9d3b5ab857837fb12a4a41d7e17640a074de691fb7d4f4139fae0dbad30093"
+    },
+    "receipts.jsonl": {
+      "bytes": 40305,
+      "sha256": "83e9baaf9c67722828abdfdd85aebf51cfb18d1ad83a259f2cb0f5bb798e5055"
+    }
+  },
+  "finished_utc": "2026-12-02T16:22:59.299151+00:00",
+  "passed": 40
+}

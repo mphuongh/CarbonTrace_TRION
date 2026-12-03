@@ -1,0 +1,11 @@
+case,design,credits,verified_lifecycle,status,elapsed_seconds
+T5-lifecycle-ERC1155-1,ERC1155,1,True,passed,0.946327
+T5-lifecycle-ERC721-1,ERC721,1,True,passed,0.431971
+T5-lifecycle-ERC20_RANGE-1,ERC20_RANGE,1,True,passed,0.775837
+T5-lifecycle-ERC1155-100,ERC1155,100,True,passed,0.08621
+T5-lifecycle-ERC721-100,ERC721,100,True,passed,0.67005
+T5-lifecycle-ERC20_RANGE-100,ERC20_RANGE,100,True,passed,0.105637
+T5-lifecycle-ERC1155-10000,ERC1155,10000,True,passed,0.104397
+T5-lifecycle-ERC721-10000,ERC721,10000,True,passed,62.303564
+T5-lifecycle-ERC20_RANGE-10000,ERC20_RANGE,10000,True,passed,0.536513
+nft10000-runner,,,,passed,66.895793
