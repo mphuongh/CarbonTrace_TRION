@@ -33,3 +33,6 @@ dist/
 /paper/lncs/figures/Fig_T1-01_pr_auc_by_method.pdf
 /paper/lncs/figures/Fig_T5-01_gas_per_record.pdf
 /paper/lncs/figures/Fig_T5-02_latency_ecdf.pdf
+
+# Historical generated figure outside the active manuscript
+/paper/lncs/figures/T4_gas_per_credit.pdf

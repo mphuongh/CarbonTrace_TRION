@@ -1,6 +1,6 @@
 # CarbonTrace_TRION final reproducibility and submission audit
 
-Reviewed 3 December 2026. The local study supports H1–H4 under their registered conditions. Group declarations and authorization to publish remain open.
+Reviewed 3 December 2026. The local study supports H1–H4 under their registered conditions. The group supplied its author contributions and interests declaration and kept the existing AI-use wording during final release preparation. Publication awaits approval.
 
 ## Experimental evidence
 
@@ -39,14 +39,14 @@ Reviewed 3 December 2026. The local study supports H1–H4 under their registere
 |---|---|---|
 | Instructor template and content | PASS | Compared class options, package list and section/subsection order to the instructor ZIP. Authoring guides are disabled. Checked 23 unique labels, 17 cited bibliography entries, vector PDF figures, resolved cross-references and no overfull boxes. The unchanged template emitted non-fatal aliascnt and math-accent compatibility warnings. |
 | PDF and Overleaf bundle | PASS locally | Built with pdfLaTeX and BibTeX from the extracted six-file ZIP and visually inspected all 13 pages including references. The maximum is 15. ZIP entry bytes match the manuscript sources. [PDF](../paper/final/9T72NK_TRION_IS355_Week5_Report.pdf) · [ZIP](../paper/final/9T72NK_TRION_IS355_Week5_Report_LaTeX.zip) |
-| Author confirmation and Overleaf | OPEN | Confirm the roster and affiliations, contact details, contribution wording, AI-use wording and interests disclosure. Compile the approved source on Overleaf and check the PDF and source exports again. |
+| Author declarations and Overleaf | Declarations confirmed | The approved contributions and interests disclosure are in Credits. The AI-use statement is unchanged. The local PDF was built from the matching source ZIP. The Overleaf submission build remains pending. |
 | GitHub and Moodle | OPEN | Approve the exact release payload and target commit and authorize publication. Submit the agreed report, source, repository link and matching slides to Moodle. [Release notes and procedure](RELEASE_NOTES_v1.0-report.md) · [Week 5 requirements crosswalk](WEEK5_COMPLETION_MATRIX.md) |
 
 ## Release payload checks
 
 The primary repository index was empty and the local `v1.0-report` tag was absent when audited. The proposed payload passed a scoped scan for secret formats and excluded raw workbooks, environment files, local databases, toolchains and build files. The largest entry is the 5,225,198-byte transaction ledger required to audit the NFT lifecycle. The audit snapshot was created only in an isolated repository. Approval of the manuscript and its target commit remains open, and remote tag availability must be checked at publication.
 
-Current local artifact SHA-256 values:
+SHA-256 of the local artifacts at the time of the audit, before the release citation and author review:
 
 - PDF `00101e78e02006508815fd590cd1fe79d6453212080cdad9a26aee7fd87cfbe4`
 - Overleaf ZIP `54d517a39a10dd3bb47fd5e802028b2b4798e97a2ecfd8685c4e5eb1ca543c1e`

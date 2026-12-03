@@ -37,6 +37,8 @@
 \newcommand{\repourl}{https://github.com/mphuongh/CarbonTrace_TRION}
 \newcommand{\repotag}{v1.0-report}
 \newcommand{\repocommit}{342c3a2}
+\newcommand{\evidencecommit}{e6c8932}
+\newcommand{\releaselink}{\href{\repourl/releases/tag/\repotag}{\texttt{\repotag}}}
 \newcommand{\repolink}{\href{\repourl}{\nolinkurl{github.com/mphuongh/CarbonTrace_TRION}}}
 
 \lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,frame=single,breaklines=true}
@@ -75,7 +77,7 @@ individual token identity. The batch and serial-range designs consumed
 \num{299187} and \num{459568} gas. These results bound the cost and
 provenance trade-off for the tested local configurations and distinguish
 registry accounting consistency from external credit verification.\footnote{Project
-repository: \repolink. Base evidence commit: \texttt{\repocommit}.}
+repository: \repolink. Release: \releaselink. Evidence commit: \texttt{\evidencecommit}.}
 
 \keywords{Carbon-credit registries \and Smart contracts \and Gas benchmarking \and Provenance}
 \end{abstract}
@@ -312,7 +314,8 @@ dependency versions, source hashes and base experiment commit
 records earlier harness hashes where the source subsequently changed.
 The repository's Week 5 reproduction guide lists commands and links to
 the selected runs in analysis \texttt{analysis-002}. The submission
-commit for \texttt{\repotag} is pending
+archive is linked at \releaselink, with the audited evidence frozen at
+commit \texttt{\evidencecommit}
 \cite{repo}.
 
 % =====================================================================
@@ -573,22 +576,28 @@ snapshots.
 % =====================================================================
 \begin{credits}
 \subsubsection{Code and Data Availability.} The project repository is
-\href{\repourl}{CarbonTrace\_TRION}. Base experiment commit \texttt{\repocommit}.
-Publication under \texttt{\repotag} is pending. Berkeley v2026-08 is available
+\href{\repourl}{CarbonTrace\_TRION}. The submission archive is linked at \releaselink.
+Evidence revision: \texttt{\evidencecommit}. Berkeley v2026-08 is available
 from the version archive. The Zenodo workbook is available under DOI
 \texttt{10.5281/zenodo.11175474}. Exact input hashes and reproduction
 instructions are recorded locally~\cite{berkeley,zenodo,repo}.
 
-\subsubsection{Author Contributions.} The Week 4 plan assigned contract design and
-test planning to Tran Kim Ngan, data mapping and reconciliation planning to
-Nguyen Thanh Quan, and workflow, baseline and integration planning to
-Ha Minh Phuong. Final attributions are subject to author confirmation.
+\subsubsection{Author Contributions.} Tran Kim Ngan served as team leader, coordinating project planning, task
+allocation, and team progress, while contributing to smart contract design and
+test planning. Nguyen Thanh Quan contributed to dataset preparation, data
+mapping, and reconciliation planning. Ha Minh Phuong served as the primary
+technical contributor, leading system implementation, experimental execution,
+baseline development, integration, result analysis, reproducibility
+verification, and manuscript preparation. All authors reviewed and approved
+the final manuscript.
 
 \subsubsection{Use of AI Tools.} OpenAI Codex assisted with experiment
 implementation, artifact verification and manuscript revision. The
 evidence catalog and exact source files are provided for author review.
 
-\subsubsection{\discintname} Disclosure is pending confirmation by the authors.
+\subsubsection{\discintname} The authors declare that they have no competing financial or non-financial
+interests that could have influenced the research, experimental results, or
+conclusions presented in this paper.
 \end{credits}
 
 \bibliographystyle{splncs04}
