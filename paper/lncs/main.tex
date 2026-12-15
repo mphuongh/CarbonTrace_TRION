@@ -25,6 +25,8 @@
 \usepackage{url}
 \usepackage{cleveref}      % \cref{tab:main} -> "Table 2"
 
+\sisetup{group-digits=integer,group-minimum-digits=4,group-separator={\,}}
+
 % ---------- Template helpers (remove nothing; switch the guide off) ----------
 \newif\ifguide
 \guidefalse       % Hide the template's authoring guides.
@@ -48,12 +50,13 @@
 \title{Evaluating Gas and Provenance Trade-offs in Blockchain Carbon-Credit Registries}
 \titlerunning{Gas and Provenance in Carbon-Credit Registries}
 
-\author{Tran Kim Ngan \and Nguyen Thanh Quan \and Ha Minh Phuong}
-\authorrunning{Tran et al.}
+\author{Ha Minh Phuong \and Tran Kim Ngan \and Nguyen Thanh Quan}
+\authorrunning{Ha et al.}
+\hypersetup{pdfauthor={Ha Minh Phuong, Tran Kim Ngan, Nguyen Thanh Quan}}
 
 \institute{Faculty of Information Systems, University of Information Technology,\\
 Vietnam National University Ho Chi Minh City, Vietnam\\
-\email{\{23520999,23521266,23521241\}@gm.uit.edu.vn}}
+\texttt{\{23521241, 23520999, 23521266\}@gm.uit.edu.vn}}
 
 \maketitle
 
@@ -71,12 +74,12 @@ trial, removed four orphan logs per trial, and found zero supply or
 holder-balance mismatches. Median issue and retirement gas did not change
 across 1, 10, and 100 prepared batch IDs within each matched storage
 condition, based on ten calls per operation and condition. In a
-separate 10,000-credit lifecycle, ERC-721-style execution consumed
-\num{2012966000} gas over \num{30000} transactions and retained
+separate 10\,000-credit lifecycle, ERC-721-style execution consumed
+2\,012\,966\,000 gas over 30\,000 transactions and retained
 individual token identity. The batch and serial-range designs consumed
-\num{299187} and \num{459568} gas. These results bound the cost and
+299\,187 and 459\,568 gas. These results bound the cost and
 provenance trade-off for the tested local configurations and distinguish
-registry accounting consistency from external credit verification.\footnote{Project
+registry accounting consistency from external credit verification.\footnote{\raggedright Project
 repository: \repolink. Release: \releaselink. Evidence commit: \texttt{\evidencecommit}.}
 
 \keywords{Carbon-credit registries \and Smart contracts \and Gas benchmarking \and Provenance}
@@ -107,7 +110,7 @@ retain the four hypotheses and decision rules specified in Week 4
 We contribute a paired correctness matrix and repeated source replay,
 a three-trial controlled reorganization test verified against contract
 state, and a measured gas and identity comparison including a complete
-10,000-credit lifecycle.
+10\,000-credit lifecycle.
 
 % =====================================================================
 \section{Related Work}\label{sec:related}
@@ -191,15 +194,18 @@ prototype contracts~\cite{repo,erc20,erc721,erc1155}.
 \begin{table}[t]
 \caption{Main write calls and their corresponding ledger records.}\label{tab:functions}
 \centering\small
-\begin{tabular}{@{}p{3.15cm}p{2.0cm}>{\raggedright\arraybackslash}p{4.8cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.05cm}
+                  >{\raggedright\arraybackslash}p{2.72cm}
+                  >{\raggedright\arraybackslash}p{5.4cm}@{}}
 \toprule
 Call & Actor & State or event\\
 \midrule
 \texttt{registerProject} & Project owner & Pending project and source digest\\
 \texttt{approveProject} & Verifier & Approved status and lifetime quota\\
 \texttt{issueCredits} & Issuer & Batch supply, holder quantity and CreditsIssued\\
-\texttt{safeTransferFrom} & Holder or operator & Balance movements and TransferSingle\\
-\texttt{retireCredits} & Holder & Reduced balances and CreditsRetired\\
+\texttt{safeTransferFrom} & \mbox{Holder or operator} & Balance movements and TransferSingle\\
+\addlinespace[2pt]
+\texttt{retireCredits} & Holder & Reduced balances and Credits Retired\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -270,7 +276,7 @@ within each state condition and archive mean, sample SD and descriptive
 95\% Student intervals. The retained small cross-design evaluation has
 five fresh-contract repeats per design and size at 1 and 100 credits.
 The supplemental Anvil experiment uses one measured lifecycle per
-design and size at 1, 100 and \num{10000}. Receipt totals exclude
+design and size at 1, 100 and 10\,000. Receipt totals exclude
 deployment, project setup and verification reads. Transactions within a
 lifecycle are sub-observations. The generated T4 suite uses seed 355 and
 200 examples each for authorization, quota and retirement. The registered
@@ -313,8 +319,8 @@ dependency versions, source hashes and base experiment commit
 \texttt{\repocommit}. The archive preserves failed setup attempts and
 records earlier harness hashes where the source subsequently changed.
 The repository's Week 5 reproduction guide lists commands and links to
-the selected runs in analysis \texttt{analysis-002}. The submission
-archive is linked at \releaselink, with the audited evidence frozen at
+the selected runs in analysis \texttt{analysis-002}. The audited
+release is linked at \releaselink, with the evidence frozen at
 commit \texttt{\evidencecommit}
 \cite{repo}.
 
@@ -324,7 +330,7 @@ commit \texttt{\evidencecommit}
 \subsection{Main Comparison (T1)}\label{sec:res-main}
 For T1-01 the variants agreed on every one of 36 paired calls, with
 nine acceptances and 27 expected rejections. Agreement was
-\(12\pm0\) case pairs per run (mean \(\pm\) sample SD, \(n=3\)).
+\(12\pm0\) case pairs per run (mean $\pm$ sample SD, $n=3$).
 Each run finished with 100
 issued, 35 retired and 65 outstanding in the matched fixture.
 The scope is correctness under identical calls. The source-replay SQL
@@ -366,12 +372,12 @@ the state check. \Cref{tab:prepared} gives the per-call mean and SD. The
 maximum relative difference from load 1 was 0\% for both issuance and
 retirement in each matched context. Each call processed three credits,
 so gas per credit is the per-call value divided by three. For populated
-states, prewarming two slots increased total receipt gas by \num{2200}
+states, prewarming two slots increased total receipt gas by 2\,200
 in each operation because the explicit access-list charge is included.
 The registered 25\% criterion compares workloads within one context.
 
 \begin{table}[t]
-\caption{Gas per call (mean \(\pm\) sample SD, \(n=10\) per operation,
+\caption{Gas per call (mean~\(\pm\)~sample SD, \(n=10\) per operation,
 storage context and load). Each of the 1, 10 and 100 prepared-ID
 workloads produced the values shown.}\label{tab:prepared}
 \centering\small
@@ -379,9 +385,9 @@ workloads produced the values shown.}\label{tab:prepared}
 \toprule
 Target context & Issue & Retire & Transfer\\
 \midrule
-First-write / cold & \(171705.8\pm3.8\) & \(85931.8\pm3.8\) & \(56078\pm0\)\\
-Populated / cold & \(80344.8\pm3.8\) & \(68831.8\pm3.8\) & \(38978\pm0\)\\
-Populated / prewarmed & \(82544.8\pm3.8\) & \(71031.8\pm3.8\) & \(41178\pm0\)\\
+First-write / cold & \(171\,705.8\pm3.8\) & \(85\,931.8\pm3.8\) & \(56\,078\pm0\)\\
+Populated / cold & \(80\,344.8\pm3.8\) & \(68\,831.8\pm3.8\) & \(38\,978\pm0\)\\
+Populated / prewarmed & \(82\,544.8\pm3.8\) & \(71\,031.8\pm3.8\) & \(41\,178\pm0\)\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -395,9 +401,9 @@ transferred in a single call.
 
 \subsection{On-chain Cost and Latency (T5)}\label{sec:res-chain}
 In the retained five-run benchmark, the cheapest one-credit lifecycle
-was ERC-721-style at \num{269693} gas. At 100 credits, ERC-1155-style
-used \num{299163} gas, ERC-721-style \num{20197460}, and the serial-range
-design \num{459532}. Sample SD was zero within each of those repeated
+was ERC-721-style at 269\,693 gas. At 100 credits, ERC-1155-style
+used 299\,163 gas, ERC-721-style 20\,197\,460, and the serial-range
+design 459\,532. Sample SD was zero within each of those repeated
 configurations. The Anvil lifecycle at each corresponding smaller
 workload reproduced those recorded totals. Larger workloads distinguish
 the designs' transaction granularities (\cref{fig:chain,tab:large}).
@@ -411,25 +417,20 @@ exclude setup and verification reads.}\label{fig:chain}
 \end{figure}
 
 \begin{table}[t]
-\caption{Measured 10,000-credit lifecycle on Anvil. Each design has one
+\caption{Measured 10\,000-credit lifecycle on Anvil. Each design has one
 recorded lifecycle. All operation and lifecycle costs are gas units.}\label{tab:large}
 \centering\small
 \begin{tabular}{@{}lrrr@{}}
 \toprule
- & ERC-1155-style & ERC-721-style & ERC-20 serial-range\\
-\midrule
-Issue & \num{171707} & \num{1115108900} & \num{265081}\\
-Transfer & \num{51135} & \num{292429532} & \num{73853}\\
-Retire & \num{76345} & \num{605427568} & \num{120634}\\
-Lifecycle & \num{299187} & \num{2012966000} & \num{459568}\\
-Transactions & 3 & \num{30000} & 3\\
-\bottomrule
+% build_assets.py generates this layout from the CSV, with the designs as columns.
+% The similarly named archived analysis table uses designs as rows.
+\input{tables/Tab_T5-01_lifecycle_rows}
 \end{tabular}
 \end{table}
 
 The individual-token lifecycle spans 300 controlled blocks. Its busiest
-block used \num{11184956} gas against a local limit of \num{30029122}.
-The previously projected total was \num{2019746000} gas. The measured
+block used 11\,184\,956 gas against a local limit of 30\,029\,122.
+The previously projected total was 2\,019\,746\,000 gas. The measured
 total is 0.336\% below that projection. The gas limit governs each block,
 and the aggregated lifecycle spans many blocks. The earlier separate
 stress test observed rejection of a declared transaction limit one
@@ -455,7 +456,7 @@ flagged the mismatched source digest. This case tests the boundary of
 what role checks establish.
 
 A separate small traceability fixture exercised partial transfer and
-retirement for all three designs. The 10,000-credit trial additionally
+retirement for all three designs. The 10\,000-credit trial additionally
 checked ownership after issue and transfer and verified retained project
 attribution after retirement for every NFT. Each aggregate prototype
 preserves quantity and batch or range identity. Individual source
@@ -463,8 +464,8 @@ serials and independently verified environmental status are outside
 these checks.
 
 \subsection{End-to-End and Robustness (T6, T7)}\label{sec:res-e2e}
-Three browser-based source workflows displayed \num{7984006} issued,
-\num{17666} retired and \num{7966340} outstanding for one verified
+Three browser-based source workflows displayed 7\,984\,006 issued,
+17\,666 retired and 7\,966\,340 outstanding for one verified
 Berkeley row. Three denial workflows refreshed the dashboard after a
 failed issue and retained the original values and canonical log set.
 Mean fixture time was \(3.901\pm2.046\) s for source workflows and
@@ -509,8 +510,8 @@ H4 & 0\% maximum matched median mint/retire change across loads, within the 25\%
 At 100 credits, ERC-1155-style used 98.52\% less lifecycle gas than
 ERC-721-style and 34.90\% less than the serial-range baseline.
 At one credit the NFT variant used the least gas.
-The basic 21,000-gas transaction charge gives a lower bound of
-\num{630000000} gas for \num{30000} NFT transactions before calldata
+The basic 21\,000-gas transaction charge gives a lower bound of
+630\,000\,000 gas for 30\,000 NFT transactions before calldata
 and execution. Storage context changes local cost substantially, even
 when additional prepared IDs have no observed effect. Five fixed
 cross-design repeats and the matched load study support local
@@ -557,7 +558,7 @@ quality and cross-registry double counting require independent
 evidence and governance.
 
 \textbf{Conclusion.} The replays and reorgs have three fixed-condition
-trials each. The 10,000-credit lifecycle has one run per design.
+trials each. The 10\,000-credit lifecycle has one run per design.
 Reported spread describes these fixtures. Different starting state,
 workloads and provider behavior can alter measurements.
 
@@ -567,7 +568,7 @@ All four Week 4 hypotheses were supported within the registered local
 conditions. Both backends passed 36 paired cases. Three replays
 reconciled all selected projects, three controlled replacements
 recovered canonical state, and matched mint/retire medians changed by
-0\% across prepared loads. The measured 10,000-credit lifecycles
+0\% across prepared loads. The measured 10\,000-credit lifecycles
 illustrate the gas cost of retaining individual on-chain identity.
 Future work can evaluate public-network confirmation behavior and
 apply the reconciliation protocol to comparable independent registry
@@ -576,7 +577,7 @@ snapshots.
 % =====================================================================
 \begin{credits}
 \subsubsection{Code and Data Availability.} The project repository is
-\href{\repourl}{CarbonTrace\_TRION}. The submission archive is linked at \releaselink.
+\href{\repourl}{CarbonTrace\_TRION}. The audited release is linked at \releaselink.
 Evidence revision: \texttt{\evidencecommit}. Berkeley v2026-08 is available
 from the version archive. The Zenodo workbook is available under DOI
 \texttt{10.5281/zenodo.11175474}. Exact input hashes and reproduction

@@ -1,6 +1,6 @@
 # CarbonTrace_TRION Web DApp developer guide
 
-Start with the [Windows Quick Start and demo walkthrough](README.md#quick-start-windows-powershell). This guide covers the local configuration, seed resets, WSL2, and test commands.
+Start with the [Windows Quick Start and demo walkthrough](README.md#quick-start-windows-powershell). This guide covers the local configuration, seed resets, WSL2, and test commands. [Final report PDF](paper/final/9T72NK_TRION_IS355_Final_Report.pdf) · [LaTeX source ZIP](paper/final/9T72NK_TRION_IS355_Final_Report_LaTeX.zip).
 
 ## Runtime configuration
 
