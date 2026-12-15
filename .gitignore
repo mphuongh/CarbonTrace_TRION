@@ -36,3 +36,11 @@ dist/
 
 # Historical generated figure outside the active manuscript
 /paper/lncs/figures/T4_gas_per_credit.pdf
+
+# Web DApp runtime & build artifacts
+.venv-dapp/
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+backend/compiled_carbontrace.json
+backend/deployment_state.json
